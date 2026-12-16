@@ -1,0 +1,21 @@
+{
+  "name": "@terminallink/database",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PostgreSQL migrations, seed data, pilot data import and admin scripts.",
+  "type": "module",
+  "scripts": {
+    "migrate": "node scripts/migrate.js up",
+    "rollback": "node scripts/migrate.js down",
+    "new-migration": "node-pg-migrate create -m migrations --migration-file-language sql",
+    "seed:dev": "node scripts/run-sql.js seeds/dev-seed.sql",
+    "import": "node --env-file-if-exists=../.env import/import-pilot-data.js",
+    "create-admin": "node --env-file-if-exists=../.env scripts/create-admin.js"
+  },
+  "dependencies": {
+    "@terminallink/shared": "^0.1.0",
+    "bcryptjs": "^3.0.3",
+    "node-pg-migrate": "^9.0.1",
+    "pg": "^8.23.1"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "app": {
+    "name": "TerminalLink"
+  },
+  "nav": {
+    "home": "ካርታ",
+    "about": "ስለ ተርሚናል ሊንክ"
+  },
+  "disclaimer": {
+    "nonOfficial": "ተርሚናል ሊንክ የተማሪዎች ፕሮጀክት ነው፤ የአዲስ አበባ ትራንስፖርት ቢሮ ይፋዊ አገልግሎት አይደለም"
+  },
+  "common": {
+    "loading": "በመጫን ላይ…"
+  },
+  "locator": {
+    "permissionPurpose": "በአቅራቢያዎ ያሉ የታክሲ ተርሚናሎችን ለማሳየት",
+    "unavailable": "አካባቢዎን ማግኘት አልተቻለም – በመድረሻ ወይም በቦታ ስም ይፈልጉ",
+    "outsidePilotArea": "ከሙከራ ቦታው ክልል ውጭ ነዎት",
+    "nearbyHeading": "በአቅራቢያ ያሉ ተርሚናሎች (በ{{km}} ኪ.ሜ ውስጥ)"
+  },
+  "map": {
+    "unavailable": "ካርታው አይገኝም"
+  },
+  "search": {
+    "placeholder": "መድረሻ ወይም ቦታ ይፈልጉ",
+    "groups": {
+      "destinations": "መድረሻዎች",
+      "places": "ቦታዎች",
+      "terminals": "ተርሚናሎች"
+    },
+    "noResult": "ለ'{{text}}' ምንም ተርሚናል አልተገኘም",
+    "pilotHubs": "የሙከራ ማዕከላት"
+  },
+  "terminal": {
+    "mayBeOutdated": "መረጃው ጊዜ ያለፈበት ሊሆን ይችላል",
+    "closedSince": "ከ{{date}} ጀምሮ ተዘግቷል",
+    "lastVerified": "መጨረሻ የተረጋገጠው፦ {{date}}",
+    "source": "ምንጭ፦ {{source}}",
+    "sources": {
+      "FieldVisit": "የመስክ ጉብኝት",
+      "ApprovedReport": "የጸደቀ ሪፖርት {{reference}}",
+      "OpenDataImport": "ከክፍት መረጃ የገባ"
+    },
+    "destinations": "የሚሄድባቸው መድረሻዎች",
+    "distance": "{{distance}} ርቀት",
+    "alternatives": "ለተመሳሳይ መድረሻዎች ቅርብ የሆኑ ክፍት ተርሚናሎች"
+  },
+  "admin": {
+    "signIn": {
+      "title": "የአስተዳዳሪ መግቢያ",
+      "email": "ኢሜይል",
+      "password": "የይለፍ ቃል",
+      "submit": "ግባ",
+      "failed": "ኢሜይል ወይም የይለፍ ቃል ትክክል አይደለም"
+    },
+    "terminals": {
+      "title": "ተርሚናሎች",
+      "new": "አዲስ ተርሚናል",
+      "save": "አስቀምጥ"
+    }
+  },
+  "validation": {
+    "required": "{{field}} ያስፈልጋል",
+    "outsideAddisAbaba": "{{field}}፦ ቦታው በአዲስ አበባ ውስጥ መሆን አለበት",
+    "tooLong": "{{field}}፦ ከ{{max}} ፊደላት መብለጥ የለበትም",
+    "futureDate": "{{field}}፦ ቀኑ ወደፊት መሆን አይችልም"
+  },
+  "notFound": {
+    "title": "ገጹ አልተገኘም",
+    "back": "ወደ ካርታው ተመለስ"
+  },
+  "about": {
+    "title": "ስለ ተርሚናል ሊንክ",
+    "body": "ተርሚናል ሊንክ የአዲስ አበባ ዩኒቨርሲቲ፣ የኮምፒውተር ሳይንስ ትምህርት ክፍል፣ የቡድን 2 የተማሪዎች ፕሮጀክት ነው። የአዲስ አበባ ትራንስፖርት ቢሮ ይፋዊ አገልግሎት አይደለም። የተርሚናል መረጃዎቹ በቡድኑ ተሰብስበው የተረጋገጡ ናቸው።",
+    "mapData": "የካርታ መረጃ © OpenStreetMap አበርካቾች (ODbL)። የካርታ ምስሎች፦ OpenFreeMap።"
+  }
+}

@@ -1,0 +1,71 @@
+# Runs on every pull request and on every push to main. A PR can be merged only when this is green
+# (set "Require status checks to pass" in the branch protection rule for main).
+# Owner: T-2.6 (Fikiretsion Tasew) - staging deployment is added by that task.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: terminallink
+          POSTGRES_PASSWORD: terminallink
+          POSTGRES_DB: terminallink_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U terminallink"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgres://terminallink:terminallink@localhost:5432/terminallink_test
+      SESSION_SECRET: ci-only-secret-value-not-used-anywhere-else
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check Amharic / English strings
+        run: npm run i18n:check
+
+      - name: Apply database migrations
+        run: npm run db:migrate
+
+      - name: Test
+        run: npm test
+
+      - name: Build web app
+        run: npm run build

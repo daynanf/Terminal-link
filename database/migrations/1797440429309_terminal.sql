@@ -1,0 +1,28 @@
+-- Owner: T-1.1 (Hubeib Endris)
+-- Write the SQL under "Up Migration" and the exact reverse under "Down Migration" (DROP TABLE ...).
+-- Rule: once this migration has run on the shared staging database, NEVER edit it: add a new migration
+-- with `npm run db:new-migration -- <name>`.
+--
+-- Table terminal (SRS Table 3.20). Values must match packages/shared/src/enums.js exactly.
+--   id                       integer generated always as identity primary key
+--   name_en, name_am         text not null, <= 80 chars (CHECK char_length)
+--   hub_id                   integer not null references hub_area(id)
+--   lat                      numeric(9,6) not null CHECK (lat between 8.83 and 9.10)
+--   lng                      numeric(9,6) not null CHECK (lng between 38.65 and 38.91)
+--   location_description_en  text, <= 300 chars
+--   location_description_am  text, <= 300 chars
+--   status                   text not null CHECK (status in ('Draft','Active','Closed'))
+--   closed_date              date, CHECK ((status = 'Closed') = (closed_date is not null))
+--   last_verified_date       date not null  (not in the future: checked in the API, CURRENT_DATE is not allowed in CHECK)
+--   verification_source      text not null CHECK (in ('FieldVisit','ApprovedReport','OpenDataImport'))
+--   verification_reference   text  (report reference when source = ApprovedReport)
+--   freshness                text not null default 'Verified' CHECK (in ('Verified','MayBeOutdated'))
+--   created_at, updated_at   timestamptz not null default now()
+-- Index: (status) - the directory reads Active and Closed terminals.
+-- Terminals are never deleted (NFR-1.8): no ON DELETE CASCADE from other tables into terminal.
+
+-- Up Migration
+-- TODO(T-1.1)
+
+-- Down Migration
+-- TODO(T-1.1)

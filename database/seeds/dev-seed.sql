@@ -1,0 +1,12 @@
+-- DEVELOPMENT-ONLY sample data so every member can run the app before the field data exists.
+-- Owner: T-1.5 (Biniam Wale).
+--
+-- RULES (team commitment, Agile spec §6.4):
+--  * Every name here must start with "DEV " (e.g. 'DEV Terminal A') so it can never be mistaken for real data.
+--  * Never run this on staging or production (scripts/run-sql.js refuses NODE_ENV=production).
+--  * Real pilot data comes ONLY from field visits, through the import script or the admin editor.
+--
+-- TODO(T-1.5): insert the 5 pilot hubs, about 10 DEV terminals spread around the hubs (some Active,
+-- one Closed, one Draft, one with last_verified_date older than 90 days), a few destinations with
+-- served_destination links, and a few places. Use INSERT ... ON CONFLICT DO NOTHING so it can run twice.
+SELECT 1;

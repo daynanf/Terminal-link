@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment and secrets (copy .env.example to .env, never commit .env)
+.env
+.env.*
+!.env.example
+
+# Uploaded photos written by the API in development
+apps/api/storage/
+
+# Raw field photos may show faces or number plates (NFR-10.8, risk R5).
+# Only cropped, reviewed photos are uploaded through the admin editor; raw files never go to GitHub.
+database/data/**/photos/
+database/data/**/raw/
+
+# Logs and OS / editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

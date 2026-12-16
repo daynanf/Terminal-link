@@ -1,0 +1,96 @@
+/*
+ * Global styles and design tokens. Owner: T-2.1 (Fikiretsion Tasew).
+ * Constraints from the SRS:
+ *  - NFR-2.2 usable from 360 px to 1920 px wide without horizontal scrolling;
+ *  - NFR-2.3 touch targets at least 44 x 44 px;
+ *  - NFR-2.4 Ethiopic font: Noto Sans Ethiopic, fallback Nyala / Abyssinica SIL;
+ *  - NFR-2.5 text contrast at least 4.5:1, status never shown by colour only;
+ *  - NFR-9.1 body text at least 16 px (readable outdoors).
+ */
+:root {
+  --color-primary: #1f3864;
+  --color-text: #1a1a1a;
+  --color-muted: #555;
+  --color-bg: #ffffff;
+  --color-surface: #f4f6fa;
+  --color-warning: #8a5a00;
+  --color-danger: #9b2c22;
+  --color-success: #1d6b32;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --radius: 8px;
+  --touch-target: 44px;
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Ethiopic', Nyala, 'Abyssinica SIL',
+    sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  min-height: var(--touch-target);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-primary);
+}
+
+.app__brand {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.app__main {
+  flex: 1;
+}
+
+.app__footer {
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-muted);
+  background: var(--color-surface);
+}
+
+/* Temporary scaffold marker; delete together with components/Placeholder.jsx. */
+.placeholder {
+  margin: var(--space-3);
+  padding: var(--space-3);
+  border: 2px dashed #b0b8c8;
+  border-radius: var(--radius);
+  color: var(--color-muted);
+}

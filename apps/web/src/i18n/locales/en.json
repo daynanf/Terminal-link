@@ -1,0 +1,77 @@
+{
+  "app": {
+    "name": "TerminalLink"
+  },
+  "nav": {
+    "home": "Map",
+    "about": "About TerminalLink"
+  },
+  "disclaimer": {
+    "nonOfficial": "TerminalLink is a student project, not an official AATB service"
+  },
+  "common": {
+    "loading": "Loading…"
+  },
+  "locator": {
+    "permissionPurpose": "to show taxi terminals near you",
+    "unavailable": "Location unavailable – search by destination or place",
+    "outsidePilotArea": "You are outside the pilot area",
+    "nearbyHeading": "Nearby terminals (within {{km}} km)"
+  },
+  "map": {
+    "unavailable": "Map unavailable"
+  },
+  "search": {
+    "placeholder": "Search destination or place",
+    "groups": {
+      "destinations": "Destinations",
+      "places": "Places",
+      "terminals": "Terminals"
+    },
+    "noResult": "No terminal found for '{{text}}'",
+    "pilotHubs": "Pilot hub areas"
+  },
+  "terminal": {
+    "mayBeOutdated": "May be outdated",
+    "closedSince": "Closed since {{date}}",
+    "lastVerified": "Last verified {{date}}",
+    "source": "Source: {{source}}",
+    "sources": {
+      "FieldVisit": "Field visit",
+      "ApprovedReport": "Approved report {{reference}}",
+      "OpenDataImport": "Open data import"
+    },
+    "destinations": "Destinations served",
+    "distance": "{{distance}} away",
+    "alternatives": "Nearest open terminals for the same destinations"
+  },
+  "admin": {
+    "signIn": {
+      "title": "Administrator sign-in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "failed": "Email or password is incorrect"
+    },
+    "terminals": {
+      "title": "Terminals",
+      "new": "New terminal",
+      "save": "Save"
+    }
+  },
+  "validation": {
+    "required": "{{field}} is required",
+    "outsideAddisAbaba": "{{field}}: location must be inside Addis Ababa",
+    "tooLong": "{{field}}: at most {{max}} characters",
+    "futureDate": "{{field}}: date cannot be in the future"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to the map"
+  },
+  "about": {
+    "title": "About TerminalLink",
+    "body": "TerminalLink is a student project of Group 2, Department of Computer Science, Addis Ababa University. It is not an official service of the Addis Ababa Transport Bureau (AATB). Terminal information is collected and verified by the team.",
+    "mapData": "Map data © OpenStreetMap contributors (ODbL). Map tiles by OpenFreeMap."
+  }
+}

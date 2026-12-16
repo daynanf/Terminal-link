@@ -1,0 +1,54 @@
+{
+  "name": "terminallink",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TerminalLink: find verified minibus taxi terminals in Addis Ababa (Group 2, CoSc3311, AAU).",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "database"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w @terminallink/api\" \"npm run dev -w @terminallink/web\"",
+    "dev:api": "npm run dev -w @terminallink/api",
+    "dev:web": "npm run dev -w @terminallink/web",
+    "build": "npm run build -w @terminallink/web",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "i18n:check": "node scripts/check-i18n.js",
+    "check": "npm run format:check && npm run lint && npm run i18n:check && npm test && npm run build",
+    "db:migrate": "npm run migrate -w @terminallink/database",
+    "db:rollback": "npm run rollback -w @terminallink/database",
+    "db:new-migration": "npm run new-migration -w @terminallink/database --",
+    "db:seed:dev": "npm run seed:dev -w @terminallink/database",
+    "db:import": "npm run import -w @terminallink/database --",
+    "db:create-admin": "npm run create-admin -w @terminallink/database --",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css,html,yml,yaml}": "prettier --write"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3"
+  }
+}

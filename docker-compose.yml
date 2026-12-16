@@ -1,0 +1,21 @@
+# Local PostgreSQL for development. Start: docker compose up -d db   Stop: docker compose down
+# No Docker? Install PostgreSQL 17 natively or use a free cloud dev database and set DATABASE_URL in .env.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: terminallink
+      POSTGRES_PASSWORD: terminallink
+      POSTGRES_DB: terminallink
+    ports:
+      - '5432:5432'
+    volumes:
+      - terminallink-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U terminallink']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  terminallink-db:
