@@ -77,7 +77,9 @@
     },
     "hub": "Hub: {{name}}",
     "details": "Terminal details",
-    "notFound": "This terminal is no longer available."
+    "notFound": "This terminal is no longer available.",
+    "photoTaken": "Photo taken {{date}}",
+    "loadFailed": "Could not load this terminal."
   },
   "units": {
     "m": "{{value}} m",
