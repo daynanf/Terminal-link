@@ -15,7 +15,8 @@
  *                      servedDestinations: [{ destination (English name), boardingNoteEn, boardingNoteAm }]
  *   places.geojson     FeatureCollection of Points; properties: nameEn, nameAm, type (Neighbourhood | Landmark)
  *
- * ONLY real field data goes into these files (team commitment, Agile spec §6.4).
+ * data/pilot holds ONLY real field data (team commitment, Agile spec §6.4). Open data lives apart in
+ * data/open-data (built by open-data/build-open-data.js) and always imports as Draft (FR27).
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

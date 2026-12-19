@@ -1,0 +1,1129 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.766615, 9.032837] },
+      "properties": {
+        "nameEn": "Arat Kilo (Children's Theatre) to Kara",
+        "nameAm": "አራት ኪሎ (የልጆች ቴአትር) ወደ ካራ",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10781643822. AddisMap minibus routes TX006. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Kara" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.763112, 9.035295] },
+      "properties": {
+        "nameEn": "Arat Kilo (Menelik) to Ferensay",
+        "nameAm": "አራት ኪሎ (ምኒልክ) ወደ ፈረንሳይ",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10766121866. AddisMap minibus routes Tx YK 007. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Ferensay" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.762708, 9.03319] },
+      "properties": {
+        "nameEn": "Arat Kilo (Tourist Hotel) to Autobus Tera and Ambassador",
+        "nameAm": "አራት ኪሎ (ቱሪስት ሆቴል) ወደ አውቶቡስ ተራ እና አምባሳደር",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10989495136. AddisMap minibus routes Tx ADK 023, Tx ARD 009. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Autobus Tera" }, { "destination": "Ambassador" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.762981, 9.036325] },
+      "properties": {
+        "nameEn": "Arat Kilo to 41 Eyesus",
+        "nameAm": "አራት ኪሎ ወደ 41 ኢየሱስ",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/8222788789. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "41 Eyesus" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.761959, 9.033309] },
+      "properties": {
+        "nameEn": "Arat Kilo to Ambassador",
+        "nameAm": "አራት ኪሎ ወደ አምባሳደር",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/9160547174. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Ambassador" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.764638, 9.032408] },
+      "properties": {
+        "nameEn": "Arat Kilo to Autobus Tera",
+        "nameAm": "አራት ኪሎ ወደ አውቶቡስ ተራ",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/8222821351. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Autobus Tera" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.763009, 9.036168] },
+      "properties": {
+        "nameEn": "Arat Kilo to Bella",
+        "nameAm": "አራት ኪሎ ወደ ቤላ",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/8222811253. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Bella" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.762817, 9.036332] },
+      "properties": {
+        "nameEn": "Arat Kilo to Bole",
+        "nameAm": "አራት ኪሎ ወደ ቦሌ",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/8222709936. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Bole" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.762956, 9.036445] },
+      "properties": {
+        "nameEn": "Arat Kilo to Ferensay",
+        "nameAm": "አራት ኪሎ ወደ ፈረንሳይ",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/8222814567. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Ferensay" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.762933, 9.035486] },
+      "properties": {
+        "nameEn": "Arat Kilo to Kality",
+        "nameAm": "አራት ኪሎ ወደ ቃሊቲ",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/8222779263. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Kality" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.762834, 9.036142] },
+      "properties": {
+        "nameEn": "Arat Kilo to Kality Menaharia",
+        "nameAm": "አራት ኪሎ ወደ ቃሊቲ መናኸሪያ",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10931884718. AddisMap minibus routes Tx ARD 011. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Kality Menaharia" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.76285, 9.03604] },
+      "properties": {
+        "nameEn": "Arat Kilo to Kazanchis",
+        "nameAm": "አራት ኪሎ ወደ ካዛንቺስ",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/7138861811. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Kazanchis" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.764564, 9.032156] },
+      "properties": {
+        "nameEn": "Arat Kilo to Megenagna and Kotebe",
+        "nameAm": "አራት ኪሎ ወደ መገናኛ እና ኮተቤ",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/8222841341, node/10936313832. AddisMap minibus routes Tx ARD 007, Tx YK 008. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Megenagna" }, { "destination": "Kotebe" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.762829, 9.036209] },
+      "properties": {
+        "nameEn": "Arat Kilo to Mexico",
+        "nameAm": "አራት ኪሎ ወደ ሜክሲኮ",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/8222794620. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Mexico" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.764607, 9.03242] },
+      "properties": {
+        "nameEn": "Arat Kilo to Piassa",
+        "nameAm": "አራት ኪሎ ወደ ፒያሳ",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/8222663078. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Piassa" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.763084, 9.035636] },
+      "properties": {
+        "nameEn": "Arat Kilo to Shiro Meda",
+        "nameAm": "አራት ኪሎ ወደ ሽሮ ሜዳ",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/8222816038. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Shiro Meda" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.762876, 9.035908] },
+      "properties": {
+        "nameEn": "Arat Kilo to Stadium",
+        "nameAm": "አራት ኪሎ ወደ ስቴዲየም",
+        "hub": "Arat Kilo",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/8222811018. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Stadium" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.79296, 8.990694] },
+      "properties": {
+        "nameEn": "Bole Bridge to 22 Mazoria and Kazanchis",
+        "nameAm": "ቦሌ ድልድይ ወደ 22 ማዞሪያ እና ካዛንቺስ",
+        "hub": "Bole",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10886282001. AddisMap minibus routes Tx Bole 004, Tx KRK 007. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "22 Mazoria" }, { "destination": "Kazanchis" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.794732, 8.991149] },
+      "properties": {
+        "nameEn": "Bole Bridge to Goro, Safari and Summit",
+        "nameAm": "ቦሌ ድልድይ ወደ ጎሮ፣ ሳፋሪ እና ሰሚት",
+        "hub": "Bole",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10893030400. AddisMap minibus routes Tx Bole 008, Tx Bole 009, Tx Bole 010. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Goro" },
+          { "destination": "Safari" },
+          { "destination": "Summit" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.791209, 8.986995] },
+      "properties": {
+        "nameEn": "Bole Bridge to Megenagna",
+        "nameAm": "ቦሌ ድልድይ ወደ መገናኛ",
+        "hub": "Bole",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10881147490. AddisMap minibus routes Tx Bole 003. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Megenagna" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.789863, 8.988717] },
+      "properties": {
+        "nameEn": "Bole Bridge to Piassa, Autobus Tera and others",
+        "nameAm": "ቦሌ ድልድይ ወደ ፒያሳ፣ አውቶቡስ ተራ እና ሌሎች",
+        "hub": "Bole",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10899278328. AddisMap minibus routes Tx ADK 020, Tx ADK 053, Tx Bole 019, Tx Bole 020, Tx KRK 012, Tx KRK 017. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Piassa" },
+          { "destination": "Autobus Tera" },
+          { "destination": "Cinema Ras" },
+          { "destination": "Stadium" },
+          { "destination": "Mexico" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.790356, 8.98673] },
+      "properties": {
+        "nameEn": "Bole Bridge to Saris Abo and Bulbula",
+        "nameAm": "ቦሌ ድልድይ ወደ ሳሪስ አቦ እና ቡልቡላ",
+        "hub": "Bole",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10881147492. AddisMap minibus routes Tx Bole 001, Tx Bole 012. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Saris Abo" }, { "destination": "Bulbula" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.786242, 8.998453] },
+      "properties": {
+        "nameEn": "Bole Medhanialem to Piassa and Cinema Ras",
+        "nameAm": "ቦሌ መድኃኔዓለም ወደ ፒያሳ እና ሲኒማ ራስ",
+        "hub": "Bole",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10963292175. AddisMap minibus routes Tx ARD 016, Tx Bole 023. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Piassa" }, { "destination": "Cinema Ras" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.788657, 8.98589] },
+      "properties": {
+        "nameEn": "Bole Roundabout to Kality Total",
+        "nameAm": "ቦሌ አደባባይ ወደ ቃሊቲ ቶታል",
+        "hub": "Bole",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10842129051. AddisMap minibus routes Tx Kal 002. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Kality Total" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.799847, 9.02251] },
+      "properties": {
+        "nameEn": "Megenagna (Marathon Motors) to Sidist Kilo",
+        "nameAm": "መገናኛ (ማራቶን ሞተርስ) ወደ ስድስት ኪሎ",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10781844863. AddisMap minibus routes TX008, Tx Gl 005. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Sidist Kilo" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.801632, 9.018718] },
+      "properties": {
+        "nameEn": "Megenagna (Mulugeta Building) to Bole Bridge",
+        "nameAm": "መገናኛ (ሙሉጌታ ሕንጻ) ወደ ቦሌ ድልድይ",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10887120328. AddisMap minibus routes Tx Bole 014. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Bole Bridge" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.799845, 9.022596] },
+      "properties": {
+        "nameEn": "Megenagna to Arat Kilo, Addisu Gebeya and others",
+        "nameAm": "መገናኛ ወደ አራት ኪሎ፣ አዲሱ ገበያ እና ሌሎች",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/8222985716, node/10931788261. AddisMap minibus routes Tx ARD 001, Tx ARD 007, Tx YK 001, Tx YK 006, Tx YK 011. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Arat Kilo" },
+          { "destination": "Addisu Gebeya" },
+          { "destination": "Shiro Meda" },
+          { "destination": "Ferensay" },
+          { "destination": "Piassa" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.802106, 9.018506] },
+      "properties": {
+        "nameEn": "Megenagna to Bole Bridge",
+        "nameAm": "መገናኛ ወደ ቦሌ ድልድይ",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/7123180287. AddisMap minibus routes Tx Bole 003. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Bole Bridge" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.801698, 9.018554] },
+      "properties": {
+        "nameEn": "Megenagna to Bulbula, Tulu Dimtu and others",
+        "nameAm": "መገናኛ ወደ ቡልቡላ፣ ቱሉ ዲምቱ እና ሌሎች",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10886883546. AddisMap minibus routes Lafto 044, Tx Bole 011, Tx Bole 021, Tx YK 009. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Bulbula" },
+          { "destination": "Tulu Dimtu" },
+          { "destination": "Kality Total" },
+          { "destination": "Hana Mariam" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.802818, 9.019862] },
+      "properties": {
+        "nameEn": "Megenagna to Raguel Church",
+        "nameAm": "መገናኛ ወደ ራጉኤል ቤተ ክርስቲያን",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10989765272. AddisMap minibus routes Tx ADK 057. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Raguel Church" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.803506, 9.019452] },
+      "properties": {
+        "nameEn": "Megenagna to Saint Giorgis",
+        "nameAm": "መገናኛ ወደ ቅዱስ ጊዮርጊስ",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/7123180298. AddisMap minibus routes Tx Bole 022. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Saint Giorgis" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.801979, 9.019884] },
+      "properties": {
+        "nameEn": "Megenagna to Summit and Cinema Ras",
+        "nameAm": "መገናኛ ወደ ሰሚት እና ሲኒማ ራስ",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10886427069. AddisMap minibus routes Tx ADK 042, Tx Bole 006. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Summit" }, { "destination": "Cinema Ras" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.803366, 9.019589] },
+      "properties": {
+        "nameEn": "Megenagna to Summit Condominiums, Aba Kiros and others",
+        "nameAm": "መገናኛ ወደ ሰሚት ኮንዶሚኒየም፣ አባ ኪሮስ እና ሌሎች",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10926094675. AddisMap minibus routes Tx LK 004, Tx LK 009, Tx LK 010, Tx LK 013, Tx LK 016, Tx YK 010. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Summit Condominiums" },
+          { "destination": "Aba Kiros" },
+          { "destination": "Ayat Chefe Condominium" },
+          { "destination": "Ayat" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.803878, 9.020339] },
+      "properties": {
+        "nameEn": "Megenagna to Tafo Square, Kara and others",
+        "nameAm": "መገናኛ ወደ ጣፎ አደባባይ፣ ካራ እና ሌሎች",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10926817920. AddisMap minibus routes Tx LK 005, Tx YK 002, Tx YK 004, Tx YK 014. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Tafo Square" },
+          { "destination": "Kara" },
+          { "destination": "Kotebe Gebriel" },
+          { "destination": "Yeka Abado" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.800943, 9.020064] },
+      "properties": {
+        "nameEn": "Megenagna to Tekle Haimanot and Raguel Church",
+        "nameAm": "መገናኛ ወደ ተክለ ሃይማኖት እና ራጉኤል ቤተ ክርስቲያን",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10929694830. AddisMap minibus routes Tx LID 010, Tx YK 017. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Tekle Haimanot" },
+          { "destination": "Raguel Church" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.800961, 9.019536] },
+      "properties": {
+        "nameEn": "Megenagna to Tor Hailoch, Mexico and Kazanchis",
+        "nameAm": "መገናኛ ወደ ጦር ኃይሎች፣ ሜክሲኮ እና ካዛንቺስ",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10929412718. AddisMap minibus routes Tx KRK 002, Tx KRK 004, Tx LID 009. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Tor Hailoch" },
+          { "destination": "Mexico" },
+          { "destination": "Kazanchis" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.796399, 9.025308] },
+      "properties": {
+        "nameEn": "Shola Gebeya to Kidane Mihret",
+        "nameAm": "ሾላ ገበያ ወደ ኪዳነ ምሕረት",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10933668852. AddisMap minibus routes Tx YK 023. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Kidane Mihret" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.794883, 9.025014] },
+      "properties": {
+        "nameEn": "Shola to Megenagna",
+        "nameAm": "ሾላ ወደ መገናኛ",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/8223007046. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Megenagna" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.794931, 9.025295] },
+      "properties": {
+        "nameEn": "Shola to Piassa",
+        "nameAm": "ሾላ ወደ ፒያሳ",
+        "hub": "Megenagna",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10998041503. AddisMap minibus routes Tx YK 021. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Piassa" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.748215, 9.010683] },
+      "properties": {
+        "nameEn": "Buna Ena Shay to Shiro Meda and Bole Mickael",
+        "nameAm": "ቡና እና ሻይ ወደ ሽሮ ሜዳ እና ቦሌ ሚካኤል",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10934274060. AddisMap minibus routes Tx KRK 013, Tx KRK 020. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Shiro Meda" }, { "destination": "Bole Mickael" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.753187, 9.004269] },
+      "properties": {
+        "nameEn": "Cherkos to Merkato",
+        "nameAm": "ጨርቆስ ወደ መርካቶ",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/846942782. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Merkato" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.753251, 9.00417] },
+      "properties": {
+        "nameEn": "Cherkos to Mexico",
+        "nameAm": "ጨርቆስ ወደ ሜክሲኮ",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/846942710. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Mexico" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.754428, 9.011851] },
+      "properties": {
+        "nameEn": "Legehar to Kality Total",
+        "nameAm": "ለገሐር ወደ ቃሊቲ ቶታል",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10922141942. AddisMap minibus routes Tx KRK 008, Tx Kal 017. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Kality Total" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.744562, 9.011436] },
+      "properties": {
+        "nameEn": "Mexico (Shebelle Hotel) to Alem Bank, Betel and others",
+        "nameAm": "ሜክሲኮ (ሸበሌ ሆቴል) ወደ አለም ባንክ፣ ቤቴል እና ሌሎች",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10911242346. AddisMap minibus routes Tx Kolfa 004, Tx Kolfa 009, Tx Kolfa 016, Tx Kolfa 019, Tx Kolfa 031, Tx Lafto 030. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Alem Bank" },
+          { "destination": "Betel" },
+          { "destination": "Zenebework" },
+          { "destination": "Kara Kore" },
+          { "destination": "Woyira Sefer" },
+          { "destination": "Lafto" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.746262, 9.011572] },
+      "properties": {
+        "nameEn": "Mexico to Addisu Gebeya and Kazanchis",
+        "nameAm": "ሜክሲኮ ወደ አዲሱ ገበያ እና ካዛንቺስ",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10925195639. AddisMap minibus routes Tx 004, Tx Gl 011. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Addisu Gebeya" }, { "destination": "Kazanchis" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.744236, 9.012897] },
+      "properties": {
+        "nameEn": "Mexico to Amanuel Church",
+        "nameAm": "ሜክሲኮ ወደ አማኑኤል ቤተ ክርስቲያን",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10997495133. AddisMap minibus routes Tx LID 008. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Amanuel Church" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.747858, 9.010432] },
+      "properties": {
+        "nameEn": "Mexico to Bole and Arat Kilo",
+        "nameAm": "ሜክሲኮ ወደ ቦሌ እና አራት ኪሎ",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/4544829945. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Bole" }, { "destination": "Arat Kilo" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.744656, 9.009464] },
+      "properties": {
+        "nameEn": "Mexico to Jemo",
+        "nameAm": "ሜክሲኮ ወደ ጀሞ",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/5248252822. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Jemo" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.746155, 9.009821] },
+      "properties": {
+        "nameEn": "Mexico to Kera, Lafto and others",
+        "nameAm": "ሜክሲኮ ወደ ቄራ፣ ላፍቶ እና ሌሎች",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/791379093, node/10842129140. AddisMap minibus routes Tx KRK 001, Tx KRK 015, Tx Kal 006, Tx Kal 013, Tx Lafto 023. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Kera" },
+          { "destination": "Lafto" },
+          { "destination": "Saris" },
+          { "destination": "Kirkos" },
+          { "destination": "Kality Total" },
+          { "destination": "German Square" },
+          { "destination": "Saris Abo" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.746761, 9.010441] },
+      "properties": {
+        "nameEn": "Mexico to Lamberet Menaharia, Megenagna and Bole Bridge",
+        "nameAm": "ሜክሲኮ ወደ ላምበረት መናኸሪያ፣ መገናኛ እና ቦሌ ድልድይ",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10932115667. AddisMap minibus routes Tx KRK 002, Tx KRK 012, Tx YK 016. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Lamberet Menaharia" },
+          { "destination": "Megenagna" },
+          { "destination": "Bole Bridge" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.7438, 9.008818] },
+      "properties": {
+        "nameEn": "Mexico to Mekanisa Abo, Sefera and Gelan Condominium",
+        "nameAm": "ሜክሲኮ ወደ መካኒሳ አቦ፣ ሰፈራ እና ገላን ኮንዶሚኒየም",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10908143597. AddisMap minibus routes Tx Kal 037, Tx Lafto 024, Tx Lafto 026. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Mekanisa Abo" },
+          { "destination": "Sefera" },
+          { "destination": "Gelan Condominium" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.746361, 9.011473] },
+      "properties": {
+        "nameEn": "Mexico to Piassa",
+        "nameAm": "ሜክሲኮ ወደ ፒያሳ",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/4933986023. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Piassa" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.744713, 9.008839] },
+      "properties": {
+        "nameEn": "Mexico to Sarbet, Zenebework and others",
+        "nameAm": "ሜክሲኮ ወደ ሳር ቤት፣ ዘነበወርቅ እና ሌሎች",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/5248252922, node/10902267327. AddisMap minibus routes Tx Kolfa 008, Tx Kolfa 015, Tx Kolfe 003, Tx Lafto 006, Tx Lafto 007, Tx Lafto 032. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Sarbet" },
+          { "destination": "Zenebework" },
+          { "destination": "Mebrat Hail" },
+          { "destination": "Alem Bank" },
+          { "destination": "Ayer Tena" },
+          { "destination": "Hana Mariam" },
+          { "destination": "Haile Garment" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.742617, 9.010686] },
+      "properties": {
+        "nameEn": "Mexico to Tor Hailoch and Abnet",
+        "nameAm": "ሜክሲኮ ወደ ጦር ኃይሎች እና አብነት",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/791379178. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Tor Hailoch" }, { "destination": "Abnet" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.744584, 9.011453] },
+      "properties": {
+        "nameEn": "Mexico to Welete",
+        "nameAm": "ሜክሲኮ ወደ ወለቴ",
+        "hub": "Mexico",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10997382834. AddisMap minibus routes Tx LID 007. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Welete" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.749412, 9.035921] },
+      "properties": {
+        "nameEn": "Abune Petros to Asko",
+        "nameAm": "አቡነ ጴጥሮስ ወደ አስኮ",
+        "hub": "Piassa",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10924212642. AddisMap minibus routes Tx ADK 009. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Asko" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.751664, 9.033243] },
+      "properties": {
+        "nameEn": "Piassa (Kiyab Cafe) to 18 Mazoria",
+        "nameAm": "ፒያሳ (ኪያብ ካፌ) ወደ 18 ማዞሪያ",
+        "hub": "Piassa",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/6728583386. AddisMap minibus routes TX001. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "18 Mazoria" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.751105, 9.032175] },
+      "properties": {
+        "nameEn": "Piassa Arada to Bole Mickael, Bole Bridge and others",
+        "nameAm": "ፒያሳ አራዳ ወደ ቦሌ ሚካኤል፣ ቦሌ ድልድይ እና ሌሎች",
+        "hub": "Piassa",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10899150567. AddisMap minibus routes Tx ARD 002, Tx ARD 004, Tx ARD 005, Tx ARD 006, Tx ARD 008, Tx ARD 012, Tx ARD 016, Tx Bole 018 …. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Bole Mickael" },
+          { "destination": "Bole Bridge" },
+          { "destination": "Jemo 1" },
+          { "destination": "German Square" },
+          { "destination": "Mekanisa" },
+          { "destination": "Zenebework" },
+          { "destination": "Tor Hailoch" },
+          { "destination": "Adey Abeba" },
+          { "destination": "Kality Total" },
+          { "destination": "Alem Bank" },
+          { "destination": "Saris" },
+          { "destination": "Bole Medhanialem" },
+          { "destination": "Kera" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.749831, 9.034349] },
+      "properties": {
+        "nameEn": "Piassa Arada to Selefia Mosque and Kara Kore",
+        "nameAm": "ፒያሳ አራዳ ወደ ሰለፊያ መስጊድ እና ካራ ቆሬ",
+        "hub": "Piassa",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10973319414. AddisMap minibus routes Tx Kolfa 041, Tx Kolfe 035. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Selefia Mosque" }, { "destination": "Kara Kore" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.752558, 9.033023] },
+      "properties": {
+        "nameEn": "Piassa Arada to Shegole, Lukanda and others",
+        "nameAm": "ፒያሳ አራዳ ወደ ሸጎሌ፣ ሉካንዳ እና ሌሎች",
+        "hub": "Piassa",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10899150568. AddisMap minibus routes Tx ADK 037, Tx ARD 013, Tx Gl 004, Tx Gl 015, Tx Kolfa 042. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [
+          { "destination": "Shegole" },
+          { "destination": "Lukanda" },
+          { "destination": "Rufael" },
+          { "destination": "18 Mazoria" },
+          { "destination": "Asko" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.75372, 9.033458] },
+      "properties": {
+        "nameEn": "Piassa Arada to Shola",
+        "nameAm": "ፒያሳ አራዳ ወደ ሾላ",
+        "hub": "Piassa",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10998041499. AddisMap minibus routes Tx YK 021. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Shola" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.752788, 9.035254] },
+      "properties": {
+        "nameEn": "Piassa to Addisu Gebeya and Megenagna",
+        "nameAm": "ፒያሳ ወደ አዲሱ ገበያ እና መገናኛ",
+        "hub": "Piassa",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10924981547. AddisMap minibus routes Tx ARD 001, Tx ARD 003, Tx Gl 008. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Addisu Gebeya" }, { "destination": "Megenagna" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.752197, 9.035149] },
+      "properties": {
+        "nameEn": "Piassa to Bole",
+        "nameAm": "ፒያሳ ወደ ቦሌ",
+        "hub": "Piassa",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/6984393662. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Bole" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.752161, 9.035071] },
+      "properties": {
+        "nameEn": "Piassa to Kality",
+        "nameAm": "ፒያሳ ወደ ቃሊቲ",
+        "hub": "Piassa",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/6984358922. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Kality" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.753349, 9.034176] },
+      "properties": {
+        "nameEn": "Piassa to Kechene",
+        "nameAm": "ፒያሳ ወደ ቀጨኔ",
+        "hub": "Piassa",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10924116805. AddisMap minibus routes Tx Gl 003. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Kechene" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.753896, 9.033208] },
+      "properties": {
+        "nameEn": "Piassa to Kidist Mariam",
+        "nameAm": "ፒያሳ ወደ ቅድስት ማርያም",
+        "hub": "Piassa",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/8223037759. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Kidist Mariam" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.752292, 9.035319] },
+      "properties": {
+        "nameEn": "Piassa to Mexico and Kera",
+        "nameAm": "ፒያሳ ወደ ሜክሲኮ እና ቄራ",
+        "hub": "Piassa",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/6984384346. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Mexico" }, { "destination": "Kera" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.752244, 9.035247] },
+      "properties": {
+        "nameEn": "Piassa to Saris",
+        "nameAm": "ፒያሳ ወደ ሳሪስ",
+        "hub": "Piassa",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/6984358921. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Saris" }]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.752766, 9.038614] },
+      "properties": {
+        "nameEn": "Saint Giorgis Total to Ferensay",
+        "nameAm": "ቅዱስ ጊዮርጊስ ቶታል ወደ ፈረንሳይ",
+        "hub": "Piassa",
+        "locationDescriptionEn": "Open data, not yet visited: OpenStreetMap node/10932040830. AddisMap minibus routes Tx YK 012. Confirm the boarding spot on site.",
+        "locationDescriptionAm": null,
+        "status": "Draft",
+        "lastVerifiedDate": "2026-12-20",
+        "verificationSource": "OpenDataImport",
+        "servedDestinations": [{ "destination": "Ferensay" }]
+      }
+    }
+  ]
+}
