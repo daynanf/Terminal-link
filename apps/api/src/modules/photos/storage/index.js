@@ -1,30 +1,34 @@
 /**
- * Photo storage behind one small interface, so development (local disk) and staging/production can
- * differ without changing other code.
+ * Photo storage behind one small interface, so development and staging can keep photos in
+ * different places without changing other code. PHOTO_STORAGE chooses the driver:
+ *   disk      files under PHOTO_STORAGE_DIR (default; local development)
+ *   database  table photo_file in PostgreSQL (free hosting, whose disks are wiped on restart)
  *
  * Interface every driver implements:
  *   save(key: string, data: Buffer): Promise<void>
  *   read(key: string): Promise<Buffer | null>
  *   remove(key: string): Promise<void>
- *
- * Owner: T-3.2 (Gebremariam Godad); production storage with T-2.6 (see docs/deployment.md).
  */
+import { createDatabaseStorage } from './databaseStorage.js';
 import { createLocalDiskStorage } from './localDiskStorage.js';
 import { config } from '../../../config/env.js';
 import { logger } from '../../../lib/logger.js';
 
 let storage;
 
-export function getPhotoStorage() {
-  if (!storage) {
-    if (config.isProduction) {
-      logger.warn(
-        'Photos are stored on the server disk. On free hosting tiers this disk may be wiped on redeploy: ' +
-          'mount a persistent disk at PHOTO_STORAGE_DIR (docs/deployment.md).',
-      );
-    }
-    storage = createLocalDiskStorage(config.photoStorageDir);
+function createConfiguredStorage() {
+  if (config.photoStorage === 'database') return createDatabaseStorage();
+  if (config.isProduction) {
+    logger.warn(
+      'Photos are stored on the server disk. On free hosting this disk is wiped on restart: ' +
+        'set PHOTO_STORAGE=database or mount a persistent disk at PHOTO_STORAGE_DIR (docs/deployment.md).',
+    );
   }
+  return createLocalDiskStorage(config.photoStorageDir);
+}
+
+export function getPhotoStorage() {
+  storage ??= createConfiguredStorage();
   return storage;
 }
 
