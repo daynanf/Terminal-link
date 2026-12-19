@@ -399,6 +399,57 @@ textarea {
   font-size: 0.875rem;
 }
 
+/* ---- Map page (T-2.2, T-5.3) ---- */
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: #3d2a00;
+  background: #fdf3e1;
+}
+
+.banner small {
+  flex-basis: 100%;
+  color: var(--color-muted);
+}
+
+.banner--error {
+  color: var(--color-danger);
+  background: #fbeceb;
+}
+
+.banner__action {
+  padding: 0 var(--space-3);
+  border: 1px solid currentcolor;
+  border-radius: var(--radius);
+  color: inherit;
+  background: #fff;
+}
+
+@media (width >= 900px) {
+  .map-page__body {
+    display: grid;
+    grid-template-columns: minmax(320px, 400px) 1fr;
+  }
+
+  .map-page__map {
+    order: 2;
+  }
+
+  .map-page__map .map {
+    height: calc(100vh - 220px);
+  }
+
+  .map-page__panel {
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+  }
+}
+
 /* Temporary scaffold marker; delete together with components/Placeholder.jsx. */
 .placeholder {
   margin: var(--space-3);
