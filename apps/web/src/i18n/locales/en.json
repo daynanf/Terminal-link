@@ -67,7 +67,7 @@
     },
     "destinations": "Destinations served",
     "distance": "{{distance}} away",
-    "alternatives": "Nearest open terminals for the same destinations",
+    "alternatives": "Open terminals nearby",
     "photoAlt": "Photo of {{name}}, taken {{date}}",
     "noPhoto": "No photo yet",
     "status": {

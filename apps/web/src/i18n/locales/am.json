@@ -67,7 +67,7 @@
     },
     "destinations": "የሚሄድባቸው መድረሻዎች",
     "distance": "{{distance}} ርቀት",
-    "alternatives": "ለተመሳሳይ መድረሻዎች ቅርብ የሆኑ ክፍት ተርሚናሎች",
+    "alternatives": "በአቅራቢያው ያሉ ክፍት ተርሚናሎች",
     "photoAlt": "የ{{name}} ፎቶ፣ የተነሳው {{date}}",
     "noPhoto": "እስካሁን ፎቶ የለም",
     "status": {
