@@ -41,7 +41,7 @@ export const NAME_MAX_LENGTH = 80;
 export const LOCATION_DESCRIPTION_MAX_LENGTH = 300;
 export const BOARDING_NOTE_MAX_LENGTH = 120;
 
-/** Public directory endpoint (T-2.4, NFR-5.5). */
+/** Public directory endpoint (T-2.4, NFR-5.5). The size budget applies to the gzip-compressed response. */
 export const DIRECTORY_MAX_BYTES = 100 * 1024;
 export const DIRECTORY_CACHE_SECONDS = 300;
 
