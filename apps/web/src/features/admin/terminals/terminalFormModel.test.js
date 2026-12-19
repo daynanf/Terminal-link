@@ -65,21 +65,16 @@ describe('terminal form model (T-1.3)', () => {
     expect(result.data).toMatchObject({ hubId: 1, lat: 9.035, status: 'Draft' });
   });
 
-  it('requires a photo for an open terminal, unless it already has one (FR9)', () => {
+  it('saves an open terminal with or without a photo (photo optional, README §14)', () => {
     const active = validValues({ status: 'Active' });
-    expect(validateForm(active, { getToday }).errors).toEqual([
-      { field: 'photo', messageKey: 'validation.photoRequired' },
-    ]);
-    expect(validateForm(active, { getToday, existingPhotoCount: 1 }).success).toBe(true);
+    expect(validateForm(active, { getToday }).success).toBe(true);
     expect(validateForm(active, { getToday, photoFile: jpeg() }).success).toBe(true);
   });
 
   it('explains that open data must be field-verified before it is published (FR27)', () => {
     const imported = validValues({ status: 'Active', verificationSource: 'OpenDataImport' });
-    // Both steps of publishing are named at once: record the visit, add the site photo.
     expect(validateForm(imported, { getToday }).errors).toEqual([
       { field: 'status', messageKey: 'validation.openDataIsDraft' },
-      { field: 'photo', messageKey: 'validation.photoRequired' },
     ]);
 
     const draft = validValues({ status: 'Draft', verificationSource: 'OpenDataImport' });

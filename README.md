@@ -674,14 +674,15 @@ Leave a `TODO(US-xx)` comment where a later story will plug in.
 
 Decide these in the first stand-up and record the outcome here.
 
-| #   | Decision                                                                                                                                                              | Owner             |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| 1   | **Staging host.** _Decided:_ Vercel (website) + Render free web service (API) + Neon free plan (database), all free. Steps: [docs/deployment.md](docs/deployment.md). | T-2.6 Fikiretsion |
-| 2   | **Photo storage on staging.** _Decided:_ photos are stored in PostgreSQL (`PHOTO_STORAGE=database`), because free server disks are wiped on restart.                  | T-2.6 + T-3.2     |
-| 3   | **Amharic review.** `am.json` is a draft. A native speaker should check every string.                                                                                 | T-2.1 + all       |
-| 4   | **Ethiopian-calendar dates in Amharic** (NFR-2.4). _Done in Sprint 1:_ Amharic shows e.g. "ኅዳር 3፣ 2019 ዓ.ም."; the team should confirm the format.                     | T-3.1             |
-| 5   | **Sign-in lockout** (NFR-10.4). _Done in Sprint 1:_ 5 failures in 15 minutes lock the account for 30 minutes.                                                         | T-1.4             |
-| 6   | **Bundle budget.** _Measured:_ the first view loads about 160 KB gzip; the map engine (about 300 KB gzip) is a lazy chunk loaded after the page works.                | T-2.2             |
+| #   | Decision                                                                                                                                                                                                                               | Owner             |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| 1   | **Staging host.** _Decided:_ Vercel (website) + Render free web service (API) + Neon free plan (database), all free. Steps: [docs/deployment.md](docs/deployment.md).                                                                  | T-2.6 Fikiretsion |
+| 2   | **Photo storage on staging.** _Decided:_ photos are stored in PostgreSQL (`PHOTO_STORAGE=database`), because free server disks are wiped on restart.                                                                                   | T-2.6 + T-3.2     |
+| 3   | **Amharic review.** `am.json` is a draft. A native speaker should check every string.                                                                                                                                                  | T-2.1 + all       |
+| 4   | **Ethiopian-calendar dates in Amharic** (NFR-2.4). _Done in Sprint 1:_ Amharic shows e.g. "ኅዳር 3፣ 2019 ዓ.ም."; the team should confirm the format.                                                                                      | T-3.1             |
+| 5   | **Sign-in lockout** (NFR-10.4). _Done in Sprint 1:_ 5 failures in 15 minutes lock the account for 30 minutes.                                                                                                                          | T-1.4             |
+| 6   | **Bundle budget.** _Measured:_ the first view loads about 160 KB gzip; the map engine (about 300 KB gzip) is a lazy chunk loaded after the page works.                                                                                 | T-2.2             |
+| 7   | **Site photo optional.** _Decided 2026-12-20:_ a terminal can be Active without a photo, so verified terminals go live before photos are taken. This relaxes US-01 (photo listed in the record); the detail card shows "No photo yet". | T-1.3 + all       |
 
 ---
 

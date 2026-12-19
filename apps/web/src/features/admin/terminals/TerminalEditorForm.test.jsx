@@ -184,14 +184,17 @@ describe('TerminalEditorForm (T-1.3, US-01)', () => {
     expect(await screen.findByText('English name: already exists')).toBeInTheDocument();
   });
 
-  it('requires a site photo before a terminal is opened to passengers', async () => {
-    fakeApi();
-    renderEditor();
+  it('opens a terminal to passengers without a photo (photo optional)', async () => {
+    const api = fakeApi();
+    const router = renderEditor();
     await fillValidDraft();
     await userEvent.selectOptions(screen.getByLabelText('Status'), 'Active');
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
-    expect(screen.getByText('Add a site photo for an open terminal')).toBeInTheDocument();
+    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/terminals/42/edit'));
+    const [[, options]] = calls(api, 'POST', '/api/v1/admin/terminals');
+    expect(JSON.parse(options.body)).toMatchObject({ status: 'Active' });
+    expect(calls(api, 'POST', '/api/v1/admin/terminals/42/photos')).toHaveLength(0);
   });
 
   it('uploads the chosen photo with its date after saving', async () => {

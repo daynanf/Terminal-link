@@ -62,7 +62,6 @@ The message keys (translated in `apps/web/src/i18n/locales/*.json`, section `val
 | `validation.alreadyExists`        | The English name is already used (case-insensitive) |
 | `validation.photoType`            | The upload is not a JPEG or PNG image               |
 | `validation.photoTooLarge`        | The upload is larger than 5 MB                      |
-| `validation.photoRequired`        | Editor only: an Active terminal needs a site photo  |
 
 ---
 

@@ -39,10 +39,12 @@ Use **New terminal**, or open a terminal's name. Fill in:
 Rules the form checks before saving (the server checks them again):
 
 - **Draft** terminals are never shown to passengers. Use Draft until the field visit is done.
-- An **Active** (open) terminal needs a site photo.
+- A site photo is **optional**, also for an Active terminal. Without one, passengers see "No photo
+  yet" on the detail card. Add a photo when you have one.
 - A **Closed** terminal needs the date it closed. Closed terminals stay searchable with "Closed since
   …", so passengers learn where to go instead. There is no delete.
-- Records from **open data** are always saved as Draft until someone verifies them in the field.
+- Records from **open data** stay Draft. To publish one after the field visit, set **Source** to
+  **Field visit**, then **Status** to **Active**.
 
 Every error is shown in words next to its field, and the cursor moves to the first one.
 

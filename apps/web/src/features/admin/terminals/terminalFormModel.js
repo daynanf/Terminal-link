@@ -105,17 +105,14 @@ export function checkPhotoFile(file) {
  * Everything the editor checks before sending.
  * @returns {{ success: true, data: object } | { success: false, errors: object[] }}
  */
-export function validateForm(values, { photoFile = null, existingPhotoCount = 0, getToday } = {}) {
+export function validateForm(values, { photoFile = null, getToday } = {}) {
   const result = validateTerminalInput(toInput(values), getToday ? { getToday } : undefined);
   const errors = result.success ? [] : [...result.errors];
 
+  // The site photo is optional, also for an Active terminal (team decision, README §14): the
+  // detail card says "no photo yet" until one is added. Only a chosen file is checked.
   const photoError = checkPhotoFile(photoFile);
   if (photoError) errors.push(photoError);
-  // A passenger-visible terminal needs a site photo (FR9): an existing one or the one being added.
-  const status = result.success ? result.data.status : values.status;
-  if (status === TerminalStatus.Active && existingPhotoCount === 0 && !photoFile) {
-    errors.push({ field: 'photo', messageKey: 'validation.photoRequired' });
-  }
 
   return errors.length ? { success: false, errors } : { success: true, data: result.data };
 }
