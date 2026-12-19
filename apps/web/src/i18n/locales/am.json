@@ -129,7 +129,9 @@
       "chooseDestination": "መድረሻ ይምረጡ",
       "chooseHub": "ማዕከል ይምረጡ",
       "saveFailed": "ማስቀመጥ አልተቻለም። ምልክት የተደረገባቸውን መስኮች ያረጋግጡ።"
-    }
+    },
+    "signedInAs": "የገቡት በ{{name}} ስም ነው",
+    "sessionCheckFailed": "የመግቢያ ሁኔታዎን ማረጋገጥ አልተቻለም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ።"
   },
   "fields": {
     "nameEn": "የእንግሊዝኛ ስም",

@@ -129,7 +129,9 @@
       "chooseDestination": "Choose a destination",
       "chooseHub": "Choose a hub",
       "saveFailed": "Could not save. Check the highlighted fields."
-    }
+    },
+    "signedInAs": "Signed in as {{name}}",
+    "sessionCheckFailed": "Could not check your session. Check the connection and try again."
   },
   "fields": {
     "nameEn": "English name",
