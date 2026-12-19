@@ -6,10 +6,10 @@
  * React.lazy: the list and search are usable before the map code has arrived (NFR-5.1).
  */
 import { useCallback, useState } from 'react';
-import { MapContainer } from 'react-leaflet';
 import { useTranslation } from 'react-i18next';
 import { MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM } from '@terminallink/shared';
 import 'leaflet/dist/leaflet.css';
+import { LeafletMapContainer } from './LeafletMapContainer.jsx';
 import { VectorTileLayer } from './VectorTileLayer.jsx';
 
 /**
@@ -41,10 +41,10 @@ export function BaseMap({
 
   return (
     <div className={className} role="region" aria-label={t('map.label')}>
-      <MapContainer center={[center.lat, center.lng]} zoom={zoom} className="map__canvas">
+      <LeafletMapContainer center={[center.lat, center.lng]} zoom={zoom} className="map__canvas">
         <VectorTileLayer onUnavailable={handleUnavailable} />
         {children}
-      </MapContainer>
+      </LeafletMapContainer>
     </div>
   );
 }
