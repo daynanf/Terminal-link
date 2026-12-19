@@ -36,6 +36,9 @@ function fakeApi({ signedIn = false, password = 'correct horse battery' } = {}) 
   return api;
 }
 
+// The admin pages are lazy routes: the first lookup waits for their code to load.
+const LAZY = { timeout: 5000 };
+
 function renderAt(path) {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
   render(<RouterProvider router={router} />);
@@ -49,12 +52,12 @@ describe('admin sign-in (T-1.4, UC09)', () => {
     fakeApi();
     const router = renderAt('/admin/terminals/new');
 
-    await screen.findByRole('heading', { name: 'Administrator sign-in' });
+    await screen.findByRole('heading', { name: 'Administrator sign-in' }, LAZY);
     await userEvent.type(screen.getByLabelText('Email'), ADMIN.email);
     await userEvent.type(screen.getByLabelText('Password'), 'correct horse battery');
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
 
-    await screen.findByText('Signed in as DEV Admin');
+    await screen.findByText('Signed in as DEV Admin', {}, LAZY);
     expect(router.state.location.pathname).toBe('/admin/terminals/new');
   });
 
@@ -62,7 +65,7 @@ describe('admin sign-in (T-1.4, UC09)', () => {
     fakeApi();
     renderAt('/admin/login');
 
-    await userEvent.type(await screen.findByLabelText('Email'), ADMIN.email);
+    await userEvent.type(await screen.findByLabelText('Email', {}, LAZY), ADMIN.email);
     await userEvent.type(screen.getByLabelText('Password'), 'wrong password');
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
 
@@ -75,8 +78,8 @@ describe('admin sign-in (T-1.4, UC09)', () => {
     const api = fakeApi({ signedIn: true });
     const router = renderAt('/admin/terminals');
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Sign out' }));
-    await screen.findByRole('heading', { name: 'Administrator sign-in' });
+    await userEvent.click(await screen.findByRole('button', { name: 'Sign out' }, LAZY));
+    await screen.findByRole('heading', { name: 'Administrator sign-in' }, LAZY);
     expect(router.state.location.pathname).toBe('/admin/login');
     expect(api).toHaveBeenCalledWith(
       '/api/v1/admin/session',
@@ -92,7 +95,9 @@ describe('admin sign-in (T-1.4, UC09)', () => {
       }),
     );
     renderAt('/admin/terminals');
-    expect(await screen.findByRole('alert')).toHaveTextContent('Could not check your session');
+    expect(await screen.findByRole('alert', {}, LAZY)).toHaveTextContent(
+      'Could not check your session',
+    );
     expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });
 });

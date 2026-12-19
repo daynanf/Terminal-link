@@ -128,7 +128,11 @@
       "existingPhotos": "ፎቶዎች",
       "chooseDestination": "መድረሻ ይምረጡ",
       "chooseHub": "ማዕከል ይምረጡ",
-      "saveFailed": "ማስቀመጥ አልተቻለም። ምልክት የተደረገባቸውን መስኮች ያረጋግጡ።"
+      "saveFailed": "ማስቀመጥ አልተቻለም። ምልክት የተደረገባቸውን መስኮች ያረጋግጡ።",
+      "pinOutside": "ያ ነጥብ ከአዲስ አበባ ውጭ ነው። በከተማው ውስጥ ያለ ነጥብ ይምረጡ።",
+      "backToList": "ወደ ተርሚናሎች ዝርዝር ተመለስ",
+      "noPhotos": "እስካሁን ፎቶ የለም።",
+      "loadFailed": "ተርሚናሉን መጫን አልተቻለም።"
     },
     "signedInAs": "የገቡት በ{{name}} ስም ነው",
     "sessionCheckFailed": "የመግቢያ ሁኔታዎን ማረጋገጥ አልተቻለም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ።"
@@ -154,7 +158,8 @@
     "photo": "ፎቶ",
     "takenDate": "ፎቶው የተነሳበት ቀን",
     "email": "ኢሜይል",
-    "password": "የይለፍ ቃል"
+    "password": "የይለፍ ቃል",
+    "verificationReference": "የሪፖርት ማጣቀሻ"
   },
   "validation": {
     "required": "{{field}} ያስፈልጋል",

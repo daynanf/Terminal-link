@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { LocationError } from '../locator/geolocation.js';
@@ -53,7 +53,8 @@ describe('MapPage (T-2.2, US-02)', () => {
       expect(
         await screen.findByText('Location unavailable – search by destination or place'),
       ).toBeInTheDocument();
-      expect(screen.getByRole('combobox')).toHaveFocus();
+      // React moves focus in an effect, just after the banner is on screen.
+      await waitFor(() => expect(screen.getByRole('combobox')).toHaveFocus());
     },
   );
 

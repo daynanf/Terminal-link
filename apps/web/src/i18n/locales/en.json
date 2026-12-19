@@ -128,7 +128,11 @@
       "existingPhotos": "Photos",
       "chooseDestination": "Choose a destination",
       "chooseHub": "Choose a hub",
-      "saveFailed": "Could not save. Check the highlighted fields."
+      "saveFailed": "Could not save. Check the highlighted fields.",
+      "pinOutside": "That point is outside Addis Ababa. Pick a point inside the city.",
+      "backToList": "Back to terminals",
+      "noPhotos": "No photos yet.",
+      "loadFailed": "Could not load the terminal."
     },
     "signedInAs": "Signed in as {{name}}",
     "sessionCheckFailed": "Could not check your session. Check the connection and try again."
@@ -154,7 +158,8 @@
     "photo": "Photo",
     "takenDate": "Photo date",
     "email": "Email",
-    "password": "Password"
+    "password": "Password",
+    "verificationReference": "Report reference"
   },
   "validation": {
     "required": "{{field}} is required",

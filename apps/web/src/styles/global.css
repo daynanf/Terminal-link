@@ -558,11 +558,67 @@ textarea {
   font-size: 0.875rem;
 }
 
-/* Temporary scaffold marker; delete together with components/Placeholder.jsx. */
-.placeholder {
-  margin: var(--space-3);
+.form__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
   padding: var(--space-3);
-  border: 2px dashed #b0b8c8;
+  border: 1px solid #d5dbe6;
   border-radius: var(--radius);
+}
+
+.form__section legend {
+  padding: 0 var(--space-1);
+  font-weight: 700;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-2);
+}
+
+.field__help {
+  margin: 0;
   color: var(--color-muted);
+}
+
+.destination-row,
+.subform {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: end;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2);
+  border: 1px dashed #b0b8c8;
+  border-radius: var(--radius);
+}
+
+.map--picker {
+  height: 320px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
 }
