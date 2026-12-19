@@ -83,7 +83,7 @@ function ExistingPhotos({ photos, name }) {
   );
 }
 
-export function TerminalEditorForm({ getToday = todayInAddisAbaba }) {
+function EditorForm({ getToday }) {
   const { t, i18n } = useTranslation();
   const { terminalId } = useParams();
   const editing = terminalId !== undefined;
@@ -93,6 +93,8 @@ export function TerminalEditorForm({ getToday = todayInAddisAbaba }) {
   const formRef = useRef(null);
   const fileRef = useRef(null);
   const focusErrorsRef = useRef(false);
+  // Kept in a ref: a new function on each render must not reload the terminal.
+  const getTodayRef = useRef(getToday);
 
   const [loadStatus, setLoadStatus] = useState('loading');
   const [values, setValues] = useState(null);
@@ -114,7 +116,7 @@ export function TerminalEditorForm({ getToday = todayInAddisAbaba }) {
         if (cancelled) return;
         setHubs(hubList);
         setDestinations(destinationList);
-        setValues(terminal ? valuesFromTerminal(terminal) : emptyValues(getToday()));
+        setValues(terminal ? valuesFromTerminal(terminal) : emptyValues(getTodayRef.current()));
         setPhotos(photoList ?? []);
         setLoadStatus('ready');
       },
@@ -123,7 +125,7 @@ export function TerminalEditorForm({ getToday = todayInAddisAbaba }) {
     return () => {
       cancelled = true;
     };
-  }, [editing, terminalId, getToday]);
+  }, [editing, terminalId]);
 
   // After a failed save, move focus to the first field with an error (WCAG 3.3.1).
   useEffect(() => {
@@ -392,4 +394,13 @@ export function TerminalEditorForm({ getToday = todayInAddisAbaba }) {
       </form>
     </article>
   );
+}
+
+/**
+ * Keyed by terminal: after "Save" on a new terminal the URL becomes /admin/terminals/:id/edit, and
+ * the form must start fresh for that terminal (read the "Saved." notice, load its photos).
+ */
+export function TerminalEditorForm({ getToday = todayInAddisAbaba }) {
+  const { terminalId } = useParams();
+  return <EditorForm key={terminalId ?? 'new'} getToday={getToday} />;
 }
