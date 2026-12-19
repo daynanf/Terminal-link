@@ -10,6 +10,7 @@ import { validateDestinationInput } from '@terminallink/shared';
 import { validationFailed } from '../../lib/httpErrors.js';
 import { UNIQUE_VIOLATION } from '../../lib/ids.js';
 import * as destinations from './destinations.repository.js';
+import { clearDirectoryCache } from '../directory/directory.controller.js';
 
 export const destinationsAdminRouter = Router();
 
@@ -21,7 +22,9 @@ destinationsAdminRouter.post('/', async (req, res) => {
   const result = validateDestinationInput(req.body);
   if (!result.success) throw validationFailed(result.errors);
   try {
-    res.status(201).json(await destinations.create(result.data));
+    const destination = await destinations.create(result.data);
+    clearDirectoryCache();
+    res.status(201).json(destination);
   } catch (error) {
     if (error.code === UNIQUE_VIOLATION) {
       throw validationFailed([{ field: 'nameEn', messageKey: 'validation.alreadyExists' }]);

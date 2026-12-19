@@ -12,6 +12,7 @@ import { UNIQUE_VIOLATION } from '../../lib/ids.js';
 import * as hubs from '../hubs/hubs.repository.js';
 import * as destinations from '../destinations/destinations.repository.js';
 import * as terminals from './terminals.repository.js';
+import { clearDirectoryCache } from '../directory/directory.controller.js';
 
 export const listTerminals = () => terminals.findAllForAdmin();
 
@@ -60,6 +61,7 @@ async function saving(work) {
 export async function createTerminal(input) {
   const terminal = await validate(input);
   const id = await saving(() => terminals.create(terminal));
+  clearDirectoryCache();
   // TODO(US-15): record an audit entry (UC13) once the audit log exists.
   return terminals.findById(id);
 }
@@ -68,6 +70,7 @@ export async function updateTerminal(terminalId, input) {
   const terminal = await validate(input);
   const updated = await saving(() => terminals.update(terminalId, terminal));
   if (!updated) throw notFound('Terminal');
+  clearDirectoryCache();
   // TODO(US-15): record an audit entry with before/after values (UC13).
   return terminals.findById(terminalId);
 }

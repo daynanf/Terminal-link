@@ -3,18 +3,17 @@
  * (terminals, destinations, places, hubs, settings) in ONE cached request.
  *
  * Owner: T-2.4 (Dinu Zeynu). Contract: docs/api-reference.md#get-apiv1directory.
- * Rules: Active and Closed terminals only (never Draft); public fields only; <= 100 KB
- * (DIRECTORY_MAX_BYTES); Cache-Control max-age DIRECTORY_CACHE_SECONDS (NFR-5.5);
- * NO location parameters accepted (rejectLocationParams).
+ * Active and Closed terminals only, public fields only, no location parameters accepted.
  */
 import { Router } from 'express';
+import { DIRECTORY_CACHE_SECONDS } from '@terminallink/shared';
 import { rejectLocationParams } from '../../middleware/rejectLocationParams.js';
 import { getDirectory } from './directory.controller.js';
 
 export const directoryRouter = Router();
 
 directoryRouter.get('/', rejectLocationParams, async (_req, res) => {
-  const directory = await getDirectory();
-  // TODO(T-2.4): set Cache-Control: public, max-age=DIRECTORY_CACHE_SECONDS
+  const { directory } = await getDirectory();
+  res.set('Cache-Control', `public, max-age=${DIRECTORY_CACHE_SECONDS}`);
   res.json(directory);
 });
