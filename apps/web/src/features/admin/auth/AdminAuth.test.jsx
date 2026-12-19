@@ -29,8 +29,7 @@ function fakeApi({ signedIn = false, password = 'correct horse battery' } = {}) 
       state.signedIn = false;
       return new Response(null, { status: 204 });
     }
-    if (url === '/api/v1/admin/terminals') return jsonResponse({ terminals: [] });
-    if (url === '/api/v1/admin/hubs') return jsonResponse({ hubs: [] });
+    if (url === '/api/v1/admin/terminals') return jsonResponse([]);
     return jsonResponse({ error: { code: 'NOT_FOUND' } }, 404);
   });
   vi.stubGlobal('fetch', api);
