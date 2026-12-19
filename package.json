@@ -29,6 +29,7 @@
     "db:new-migration": "npm run new-migration -w @terminallink/database --",
     "db:seed:dev": "npm run seed:dev -w @terminallink/database",
     "db:import": "npm run import -w @terminallink/database --",
+    "db:build-open-data": "npm run build:open-data -w @terminallink/database --",
     "db:create-admin": "npm run create-admin -w @terminallink/database --",
     "prepare": "node .husky/install.mjs"
   },

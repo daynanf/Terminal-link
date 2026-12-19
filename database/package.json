@@ -10,6 +10,7 @@
     "new-migration": "node-pg-migrate create -m migrations --migration-file-language sql",
     "seed:dev": "node scripts/run-sql.js seeds/dev-seed.sql",
     "import": "node --env-file-if-exists=../.env import/import-pilot-data.js",
+    "build:open-data": "node import/open-data/build-open-data.js",
     "create-admin": "node --env-file-if-exists=../.env scripts/create-admin.js"
   },
   "dependencies": {
