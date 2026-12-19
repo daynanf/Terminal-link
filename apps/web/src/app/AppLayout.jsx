@@ -1,11 +1,9 @@
 /**
- * Page frame shared by every page: header, main content, footer with the About link (FR11).
- * Owner: T-2.1 (Fikiretsion Tasew).
- *
- * TODO(T-2.1): header menu per SRS Figure 3.24; keep the layout usable from 360 px (NFR-2.2).
- * The language toggle itself is US-06 (Sprint 2) - leave room for it in the header.
+ * Page frame shared by every page: header with navigation, main content, footer with the
+ * non-official notice and the About link (FR11, SRS Figure 3.24). Usable from 360 px (NFR-2.2).
+ * The language toggle is US-06 (Sprint 2): it goes into .app__header-actions.
  */
-import { Link, Outlet } from 'react-router';
+import { Link, NavLink, Outlet } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
 export function AppLayout() {
@@ -13,12 +11,21 @@ export function AppLayout() {
 
   return (
     <div className="app">
+      <a className="skip-link" href="#main">
+        {t('nav.skipToContent')}
+      </a>
       <header className="app__header">
         <Link to="/" className="app__brand">
           {t('app.name')}
         </Link>
+        <nav className="app__nav" aria-label={t('nav.label')}>
+          <NavLink to="/" end>
+            {t('nav.home')}
+          </NavLink>
+          <NavLink to="/about">{t('nav.about')}</NavLink>
+        </nav>
       </header>
-      <main className="app__main">
+      <main id="main" className="app__main">
         <Outlet />
       </main>
       <footer className="app__footer">

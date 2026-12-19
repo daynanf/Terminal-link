@@ -12,6 +12,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@fontsource/noto-sans-ethiopic": "^5.3.1",
     "@maplibre/maplibre-gl-leaflet": "^0.1.4",
     "@terminallink/shared": "^0.1.0",
     "i18next": "^27.2.13",

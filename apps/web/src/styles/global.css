@@ -73,7 +73,51 @@ textarea {
 .app__brand {
   color: #fff;
   font-weight: 700;
+  font-size: 1.125rem;
   text-decoration: none;
+}
+
+.app__nav {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.app__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  color: #fff;
+  text-decoration: none;
+}
+
+.app__nav a.active {
+  background: rgb(255 255 255 / 18%);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: var(--space-2);
+  top: var(--space-2);
+  z-index: 2000;
+  padding: var(--space-2);
+  background: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid #f0b400;
+  outline-offset: 2px;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-3);
 }
 
 .app__main {

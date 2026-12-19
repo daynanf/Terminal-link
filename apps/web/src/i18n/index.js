@@ -4,7 +4,7 @@
  * RULE: no user-visible text in components. Use t('key') and add the key to BOTH en.json and am.json
  * (CI runs `npm run i18n:check`). A third language = one more locale file, no code change.
  *
- * TODO(T-2.1): load the Ethiopic font (Noto Sans Ethiopic, NFR-2.4) in styles/global.css.
+ * The Ethiopic font (Noto Sans Ethiopic, NFR-2.4) is imported in main.jsx.
  * The visible language toggle and remembering the choice is US-06 (Sprint 2); LANGUAGE_STORAGE_KEY is
  * already reserved for it.
  */

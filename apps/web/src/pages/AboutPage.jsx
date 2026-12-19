@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 export function AboutPage() {
   const { t } = useTranslation();
   return (
-    <article style={{ padding: 'var(--space-3)' }}>
+    <article className="page">
       <h1>{t('about.title')}</h1>
       <p>{t('about.body')}</p>
       <p>{t('about.mapData')}</p>
