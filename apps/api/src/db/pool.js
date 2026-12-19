@@ -5,22 +5,40 @@
  *  - ALWAYS use parameterised queries: query('SELECT ... WHERE id = $1', [id]). Never build SQL with
  *    string concatenation or template literals containing user input (SQL injection).
  *  - Use withTransaction() when one action writes to several tables (NFR-6.5: all or nothing).
+ *  - Cast what you SELECT to stable types (lat::float8, some_date::text, count(*)::int) so results do
+ *    not depend on driver type parsing or the server time zone.
  */
 import pg from 'pg';
 import { config } from '../config/env.js';
 
-let pool;
+/**
+ * Anything with pg's Pool shape: query(text, params) and connect() -> { query, release }.
+ * @typedef {{ query: Function, connect: Function, end?: Function }} Database
+ */
+
+/** @type {Database | undefined} */
+let database;
 
 export function getPool() {
-  if (!pool) {
+  if (!database) {
     if (!config.databaseUrl) {
       throw new Error('DATABASE_URL is not set. Copy .env.example to .env and fill it in.');
     }
-    pool = new pg.Pool({ connectionString: config.databaseUrl, max: 10 });
+    database = new pg.Pool({ connectionString: config.databaseUrl, max: 10 });
   }
-  return pool;
+  return database;
 }
 
+/** Replaces the database (tests use an in-process PostgreSQL). Pass undefined to reset. */
+export function useDatabase(replacement) {
+  database = replacement;
+}
+
+/**
+ * @param {string} text  SQL with $1, $2 … placeholders
+ * @param {unknown[]} [params]
+ * @returns {Promise<{ rows: any[], rowCount: number }>}
+ */
 export function query(text, params) {
   return getPool().query(text, params);
 }
@@ -28,7 +46,7 @@ export function query(text, params) {
 /**
  * Runs `work(client)` inside BEGIN/COMMIT and rolls back on any error.
  * @template T
- * @param {(client: pg.PoolClient) => Promise<T>} work
+ * @param {(client: { query: typeof query }) => Promise<T>} work
  * @returns {Promise<T>}
  */
 export async function withTransaction(work) {
@@ -47,8 +65,6 @@ export async function withTransaction(work) {
 }
 
 export async function closePool() {
-  if (pool) {
-    await pool.end();
-    pool = undefined;
-  }
+  if (database?.end) await database.end();
+  database = undefined;
 }
