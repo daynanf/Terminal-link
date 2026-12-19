@@ -23,7 +23,8 @@ export function toFieldErrors(error) {
       ? issue.message
       : 'validation.invalid';
     const entry = { field, messageKey };
-    if (issue.code === 'too_big' && typeof issue.maximum !== 'undefined') {
+    // Only "too long" messages show a number ("at most {{max}} characters").
+    if (messageKey === 'validation.tooLong' && typeof issue.maximum !== 'undefined') {
       entry.params = { max: Number(issue.maximum) };
     }
     errors.push(entry);

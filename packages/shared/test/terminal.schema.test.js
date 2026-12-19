@@ -206,3 +206,10 @@ describe('todayInAddisAbaba', () => {
     expect(todayInAddisAbaba(new Date('2026-12-01T20:59:00Z'))).toBe('2026-12-01');
   });
 });
+
+describe('field error parameters', () => {
+  it('adds { max } only to "too long" errors, not to coordinate range errors', () => {
+    const result = validateTerminalInput(terminal({ lng: 39.5 }), options);
+    expect(result.errors).toEqual([{ field: 'lng', messageKey: 'validation.outsideAddisAbaba' }]);
+  });
+});
