@@ -7,10 +7,13 @@
  * resolve (FR6):
  *   - destination -> every Active terminal serving it (nearest first when the position is known);
  *     served only by Closed terminals -> those, with "Closed since" and alternatives (FR10);
+ *   - place (T-5.2) -> Active terminals within PLACE_SEARCH_RADIUS_M OF THE PLACE, with distances
+ *     from the place: the passenger may be searching from somewhere else, or without a position;
  *   - terminal    -> { kind: 'terminal', terminalId } so the page opens the detail card;
  *   - nothing     -> noResult(): the text and the pilot hubs (FR7).
  */
 import {
+  PLACE_SEARCH_RADIUS_M,
   SEARCH_MAX_SUGGESTIONS,
   SEARCH_MIN_CHARS,
   TerminalStatus,
@@ -65,6 +68,18 @@ function resolveDestination(directory, destinationId, position) {
   return null;
 }
 
+function resolvePlace(directory, placeId) {
+  const place = directory.places.find((p) => p.id === placeId);
+  if (!place) return null;
+  const active = directory.terminals.filter((t) => t.status === TerminalStatus.Active);
+  return {
+    kind: 'place',
+    place,
+    radiusM: PLACE_SEARCH_RADIUS_M,
+    terminals: withDistances(active, place).filter((t) => t.distanceM <= PLACE_SEARCH_RADIUS_M),
+  };
+}
+
 /**
  * @param {object} directory  the downloaded directory
  * @param {{ kind: 'destination' | 'place' | 'terminal', id: number, nameEn?: string }} selection
@@ -74,6 +89,8 @@ export function resolve(directory, selection, position = null) {
   let result = null;
   if (selection.kind === 'destination') {
     result = resolveDestination(directory, selection.id, position);
+  } else if (selection.kind === 'place') {
+    result = resolvePlace(directory, selection.id);
   } else if (selection.kind === 'terminal') {
     const exists = directory.terminals.some((t) => t.id === selection.id);
     result = exists ? { kind: 'terminal', terminalId: selection.id } : null;
