@@ -8,7 +8,11 @@ import { healthRouter } from './modules/health/health.routes.js';
 import { directoryRouter } from './modules/directory/directory.routes.js';
 import { terminalsPublicRouter } from './modules/terminals/terminals.public.routes.js';
 import { terminalsAdminRouter } from './modules/terminals/terminals.admin.routes.js';
-import { photosPublicRouter, photosAdminRouter } from './modules/photos/photos.routes.js';
+import {
+  photoFilesAdminRouter,
+  photosAdminRouter,
+  photosPublicRouter,
+} from './modules/photos/photos.routes.js';
 import { destinationsAdminRouter } from './modules/destinations/destinations.admin.routes.js';
 import { hubsAdminRouter } from './modules/hubs/hubs.admin.routes.js';
 import { authRouter } from './modules/auth/auth.routes.js';
@@ -30,6 +34,7 @@ export function createApiRouter() {
   admin.use(requireAdmin);
   admin.use('/terminals', terminalsAdminRouter);
   admin.use('/terminals', photosAdminRouter);
+  admin.use('/photos', photoFilesAdminRouter);
   admin.use('/destinations', destinationsAdminRouter);
   admin.use('/hubs', hubsAdminRouter);
   api.use('/admin', admin);
