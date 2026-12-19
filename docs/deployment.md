@@ -50,6 +50,8 @@ Keep the three dashboards' logins in the team's shared password manager, not in 
 5. **Never** run `npm run db:seed:dev` against Neon: staging holds real field data only. Enter terminals
    through the admin editor (T-1.6), or import the pilot files once they exist:
    `npm run db:import -- --dry-run`, then `npm run db:import` (with `$env:DATABASE_URL` set as above).
+   To give the field team its worklist, also import the open-data drafts (passengers never see a
+   Draft): `npm run db:import -- --dir data/open-data`. See `database/data/open-data/README.md`.
 
 ## 2. Render (API)
 

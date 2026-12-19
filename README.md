@@ -278,6 +278,8 @@ Terminal-link/
 │   ├── import/import-pilot-data.js   loads data/pilot into the DB                (T-1.5, T-5.1)
 │   ├── data/pilot/                   hubs.json · destinations.json · terminals.geojson · places.geojson
 │   │                                 real field data only                        (T-1.6, T-4.3, T-5.1)
+│   ├── data/open-data/               same four files from OpenStreetMap + AddisMap: Draft terminals
+│   │                                 to visit (rebuilt by import/open-data/)    (T-1.5)
 │   └── scripts/                      migrate.js · run-sql.js · create-admin.js (T-1.4)
 │
 └── docs/
@@ -539,7 +541,8 @@ Use **named exports** everywhere. Use no default exports, except where a library
   `UNIQUE`. Use the exact enum strings from `enums.js`.
 - **Real data comes only from field visits** (team commitment, Agile spec §6.4). Never invent or
   estimate a coordinate, destination or date. Sample data must be named `DEV …` and lives only in
-  `seeds/dev-seed.sql`.
+  `seeds/dev-seed.sql`. Open data (OpenStreetMap, AddisMap) lives only in `data/open-data/` and is
+  always imported as `OpenDataImport` / Draft: a field visit turns it Active.
 
 ### Privacy and security
 
@@ -699,6 +702,8 @@ Decide these in the first stand-up and record the outcome here.
 | `npm run db:new-migration -- <name>`              | Create a new SQL migration file                        |
 | `npm run db:seed:dev`                             | Load `DEV …` sample data (refuses in production)       |
 | `npm run db:import -- --dry-run`                  | Validate / import `database/data/pilot`                |
+| `npm run db:import -- --dir data/open-data`       | Import the open-data Draft terminals (see its README)  |
+| `npm run db:build-open-data -- --refresh`         | Rebuild `database/data/open-data` from the sources     |
 | `npm run db:create-admin -- --name "…" --email …` | Create an administrator (asks for the password)        |
 
 ---
