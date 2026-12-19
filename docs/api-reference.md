@@ -18,37 +18,72 @@ Every error uses the same body:
   "error": {
     "code": "VALIDATION_FAILED",
     "message": "One or more fields are invalid.",
-    "fields": [{ "field": "nameAm", "messageKey": "validation.required" }]
+    "fields": [
+      { "field": "nameAm", "messageKey": "validation.required" },
+      {
+        "field": "locationDescriptionEn",
+        "messageKey": "validation.tooLong",
+        "params": { "max": 300 }
+      }
+    ]
   }
 }
 ```
 
-| Status | `code`              | When                                                             |
-| ------ | ------------------- | ---------------------------------------------------------------- |
-| 400    | `BAD_REQUEST`       | Malformed request, e.g. location parameters on public routes     |
-| 401    | `UNAUTHORIZED`      | Admin route without a signed-in administrator                    |
-| 404    | `NOT_FOUND`         | Unknown route or record (Draft terminals are 404 for the public) |
-| 413    | `PAYLOAD_TOO_LARGE` | Body above 100 KB or photo above 5 MB                            |
-| 422    | `VALIDATION_FAILED` | Field errors; `fields[].messageKey` is an i18n key               |
-| 501    | `NOT_IMPLEMENTED`   | Scaffold stub: the task has not been merged yet                  |
-| 500    | `INTERNAL_ERROR`    | Anything else (details only in the server log)                   |
+| Status | `code`                | When                                                             |
+| ------ | --------------------- | ---------------------------------------------------------------- |
+| 400    | `BAD_REQUEST`         | Malformed request, e.g. location parameters on public routes     |
+| 401    | `UNAUTHORIZED`        | Admin route without a signed-in administrator                    |
+| 401    | `INVALID_CREDENTIALS` | Sign-in failed, for any reason (wrong email, password, locked)   |
+| 404    | `NOT_FOUND`           | Unknown route or record (Draft terminals are 404 for the public) |
+| 413    | `PAYLOAD_TOO_LARGE`   | Body above 100 KB, or photo above 5 MB (field `photo`)           |
+| 422    | `VALIDATION_FAILED`   | Field errors; `fields[].messageKey` is an i18n key               |
+| 500    | `INTERNAL_ERROR`      | Anything else (details only in the server log)                   |
+
+`fields[].field` is the input path, with array indexes: `servedDestinations.0.destinationId`. Only the
+first problem of each field is returned. `params` is present only when the message needs a value
+(`validation.tooLong` → `{ "max": n }`).
+
+The message keys (translated in `apps/web/src/i18n/locales/*.json`, section `validation`):
+
+| `messageKey`                      | Meaning                                             |
+| --------------------------------- | --------------------------------------------------- |
+| `validation.required`             | Missing or empty                                    |
+| `validation.invalid`              | Wrong type or not an allowed value                  |
+| `validation.number`               | Not a number (coordinates)                          |
+| `validation.outsideAddisAbaba`    | Coordinate outside the Addis Ababa bounding box     |
+| `validation.tooLong`              | Longer than `params.max` characters                 |
+| `validation.invalidDate`          | Not a real `YYYY-MM-DD` date                        |
+| `validation.futureDate`           | A date after today (Addis Ababa time)               |
+| `validation.ethiopicRequired`     | Amharic name without Ethiopic script                |
+| `validation.destinationsRequired` | A terminal needs at least one served destination    |
+| `validation.duplicate`            | The same destination listed twice                   |
+| `validation.notFound`             | The hub or destination id does not exist            |
+| `validation.alreadyExists`        | The English name is already used (case-insensitive) |
+| `validation.photoType`            | The upload is not a JPEG or PNG image               |
+| `validation.photoTooLarge`        | The upload is larger than 5 MB                      |
+| `validation.photoRequired`        | Editor only: an Active terminal needs a site photo  |
 
 ---
 
 ## Public endpoints (no sign-in)
 
-Public endpoints **refuse any location parameter** (`lat`, `lng`, `lon`, `latitude`, `longitude`,
-`position`, `coords`, `location`, `near`) with `400`. The passenger's position never leaves the browser
+Public endpoints **refuse any location parameter** in the query string (`lat`, `lng`, `lon`, `long`,
+`latitude`, `longitude`, `position`, `coords`, `coordinates`, `location`, `near`, `geo`, in any letter
+case) with `400`. The passenger's position never leaves the browser
 (NFR-10.2).
 
 ### `GET /api/v1/health`
 
-`200 {"status":"ok"}`. Done.
+`200 {"status":"ok"}`.
 
 ### `GET /api/v1/directory`
 
-Owner: T-2.4. Everything the passenger site needs, in one cached response (at most 100 KB,
-`Cache-Control: public, max-age=300`).
+Owner: T-2.4. Everything the passenger site needs, in one cached response
+(`Cache-Control: public, max-age=300`). The budget is **100 KB gzip-compressed** (what travels over
+mobile data; the server compresses responses). The server logs a warning when the compressed size is
+above it. The server keeps the response in memory for 5 minutes, and any admin change clears it, so
+an approved change shows on the next map load (NFR-5.5).
 
 ```json
 {
@@ -124,7 +159,9 @@ The example values are illustrative only. `latestPhoto` is `null` when the termi
 
 ### `GET /api/v1/photos/:photoId`
 
-Owner: T-3.2. The resized JPEG (at most 1600 px, no metadata), with a long `Cache-Control`.
+Owner: T-3.2. The resized JPEG (at most 1600 px on the longest side, no EXIF/GPS metadata), with
+`Cache-Control: public, max-age=31536000, immutable` (a photo never changes; a new photo has a new id).
+Photos of Draft terminals are `404` here; administrators see them through the admin route below.
 
 ---
 
@@ -141,7 +178,10 @@ server checks this on every request (NFR-10.5).
 | `GET`    | `/api/v1/admin/session` | none                  | `200 { admin }` or `401`                      |
 | `DELETE` | `/api/v1/admin/session` | none                  | `204`                                         |
 
-A wrong email and a wrong password return the **same** `401` message (NFR-10.4).
+A wrong email, a wrong password and a locked account all return the **same** `401 INVALID_CREDENTIALS`
+(NFR-10.4). Five failed attempts within 15 minutes lock the account for 30 minutes. The session cookie
+is `tl.sid` (HttpOnly, SameSite=Lax, Secure in production); it expires after 30 minutes without
+activity (NFR-10.5). Sign-in issues a new session id.
 
 ### Admin terminals
 
@@ -181,18 +221,41 @@ Terminal input (validated by `validateTerminalInput` in `@terminallink/shared`):
 
 There is no `DELETE`: a terminal is closed with `status: "Closed"` and a `closedDate` (NFR-1.8).
 
+Rules beyond the field formats:
+
+- `closedDate` is required when `status` is `Closed`, and stored as `null` otherwise.
+- `verificationSource: "OpenDataImport"` always saves as `Draft` (FR27): field verification first.
+- `verificationReference` is kept only for `ApprovedReport`.
+- `hubId` and every `destinationId` must exist (`validation.notFound`); the English name must be
+  unique (`validation.alreadyExists`).
+
+`GET /api/v1/admin/terminals` rows also carry `hubNameEn` and `hubNameAm`. `GET /:id`, `POST` and
+`PUT` return the terminal with `servedDestinations` (each with the destination's names).
+
 ### Photos
 
-Owner: T-3.2. `POST /api/v1/admin/terminals/:id/photos` takes `multipart/form-data` with the fields
-`photo` (JPEG or PNG, at most 5 MB) and `takenDate` (`YYYY-MM-DD`). It returns
-`201 { id, url, takenDate }`.
+Owner: T-3.2.
+
+| Method | Path                                 | Body                            | Success                                      |
+| ------ | ------------------------------------ | ------------------------------- | -------------------------------------------- |
+| `POST` | `/api/v1/admin/terminals/:id/photos` | multipart: `photo`, `takenDate` | `201 { id, url, takenDate }`                 |
+| `GET`  | `/api/v1/admin/terminals/:id/photos` | none                            | `200 [photo]`, newest first                  |
+| `GET`  | `/api/v1/admin/photos/:photoId`      | none                            | the JPEG, `Cache-Control: private, no-store` |
+
+- `photo` is a JPEG or PNG of at most 5 MB (`validation.photoType`, `413` + `validation.photoTooLarge`).
+  The server checks the real file content, not the file name.
+- `takenDate` is `YYYY-MM-DD`, not in the future.
+- The server turns the image upright, shrinks it to at most 1600 px, re-encodes it as JPEG and drops
+  all metadata (EXIF, GPS) before storing it (FR18, NFR-10.7).
+- `photo` rows in the list carry `{ id, url, takenDate, width, height }`; `url` is the admin route, so
+  Draft photos can be seen in the editor.
 
 ### Destinations and hubs
 
 Owner: T-1.2.
 
-| Method | Path                         | Body                 | Success             |
-| ------ | ---------------------------- | -------------------- | ------------------- |
-| `GET`  | `/api/v1/admin/destinations` | none                 | `200 [destination]` |
-| `POST` | `/api/v1/admin/destinations` | `{ nameEn, nameAm }` | `201 destination`   |
-| `GET`  | `/api/v1/admin/hubs`         | none                 | `200 [hub]`         |
+| Method | Path                         | Body                 | Success                                                                    |
+| ------ | ---------------------------- | -------------------- | -------------------------------------------------------------------------- |
+| `GET`  | `/api/v1/admin/destinations` | none                 | `200 [destination]`                                                        |
+| `POST` | `/api/v1/admin/destinations` | `{ nameEn, nameAm }` | `201 destination` (`422 validation.alreadyExists` for a used English name) |
+| `GET`  | `/api/v1/admin/hubs`         | none                 | `200 [hub]`                                                                |
