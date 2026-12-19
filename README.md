@@ -74,7 +74,7 @@ What code cannot do, and the team still has to do before the sprint review:
 | Task                | Still to do                                                                               |
 | ------------------- | ----------------------------------------------------------------------------------------- |
 | T-1.6, T-4.3, T-5.1 | Enter the **real field data**: terminals, destinations, places (`database/data/pilot/`)   |
-| T-2.6               | Choose the host and **deploy staging** ([docs/deployment.md](docs/deployment.md))         |
+| T-2.6               | **Deploy staging** on Vercel + Render + Neon ([docs/deployment.md](docs/deployment.md))   |
 | T-3.4               | Run the **responsive QA** checklist on real phones                                        |
 | T-5.5               | Run the **usability check** with at least 5 volunteers                                    |
 | T-5.4               | Rehearse the **sprint review demo**                                                       |
@@ -307,8 +307,8 @@ From Agile spec Table 3.1. Paths are relative to the repository root.
 | T-2.3 | 8     | LocatorController: permission, 10 s timeout, Haversine, 2→5 km→3 nearest, all on device | `apps/web/src/features/locator/`, `packages/shared/src/geo.js` (haversine), `services/directoryApi.js` |
 | T-2.6 | 4     | CI (done) + HTTPS staging deployment on free tier                                       | `.github/workflows/ci.yml`, host config files                                                          |
 
-For T-2.6, CI and the deployment guide are done. What remains: choosing the host and deploying, with a
-persistent disk (or an object-storage driver) for photos (see §14 and docs/deployment.md).
+For T-2.6, CI, the photo storage in the database and the deployment guide are done. What remains:
+creating the Neon, Render and Vercel projects ([docs/deployment.md](docs/deployment.md)).
 
 ### Beza Berhanu (16 h)
 
@@ -671,14 +671,14 @@ Leave a `TODO(US-xx)` comment where a later story will plug in.
 
 Decide these in the first stand-up and record the outcome here.
 
-| #   | Decision                                                                                                                                                                                                                                                        | Owner             |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| 1   | **Staging host.** Suggestion: web on a static host (Netlify or Cloudflare Pages) with an `/api/*` rewrite to the API (e.g. Render), and PostgreSQL on a free cloud tier (e.g. Neon). Free API instances sleep, so the first request can be slow; check NFR-5.1. | T-2.6 Fikiretsion |
-| 2   | **Photo storage on staging.** Free server disks are wiped on redeploy, so use object storage through `modules/photos/storage/`.                                                                                                                                 | T-2.6 + T-3.2     |
-| 3   | **Amharic review.** `am.json` is a draft. A native speaker should check every string.                                                                                                                                                                           | T-2.1 + all       |
-| 4   | **Ethiopian-calendar dates in Amharic** (NFR-2.4). _Done in Sprint 1:_ Amharic shows e.g. "ኅዳር 3፣ 2019 ዓ.ም."; the team should confirm the format.                                                                                                               | T-3.1             |
-| 5   | **Sign-in lockout** (NFR-10.4). _Done in Sprint 1:_ 5 failures in 15 minutes lock the account for 30 minutes.                                                                                                                                                   | T-1.4             |
-| 6   | **Bundle budget.** _Measured:_ the first view loads about 160 KB gzip; the map engine (about 300 KB gzip) is a lazy chunk loaded after the page works.                                                                                                          | T-2.2             |
+| #   | Decision                                                                                                                                                              | Owner             |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| 1   | **Staging host.** _Decided:_ Vercel (website) + Render free web service (API) + Neon free plan (database), all free. Steps: [docs/deployment.md](docs/deployment.md). | T-2.6 Fikiretsion |
+| 2   | **Photo storage on staging.** _Decided:_ photos are stored in PostgreSQL (`PHOTO_STORAGE=database`), because free server disks are wiped on restart.                  | T-2.6 + T-3.2     |
+| 3   | **Amharic review.** `am.json` is a draft. A native speaker should check every string.                                                                                 | T-2.1 + all       |
+| 4   | **Ethiopian-calendar dates in Amharic** (NFR-2.4). _Done in Sprint 1:_ Amharic shows e.g. "ኅዳር 3፣ 2019 ዓ.ም."; the team should confirm the format.                     | T-3.1             |
+| 5   | **Sign-in lockout** (NFR-10.4). _Done in Sprint 1:_ 5 failures in 15 minutes lock the account for 30 minutes.                                                         | T-1.4             |
+| 6   | **Bundle budget.** _Measured:_ the first view loads about 160 KB gzip; the map engine (about 300 KB gzip) is a lazy chunk loaded after the page works.                | T-2.2             |
 
 ---
 

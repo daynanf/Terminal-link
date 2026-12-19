@@ -11,6 +11,7 @@ const schema = z.object({
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   DATABASE_URL: z.string().url().optional(),
   SESSION_SECRET: z.string().min(16).optional(),
+  PHOTO_STORAGE: z.enum(['disk', 'database']).default('disk'),
   PHOTO_STORAGE_DIR: z.string().default('./storage/photos'),
   // NFR-8.1 overrides (defaults come from @terminallink/shared).
   NEARBY_RADIUS_M: z.coerce.number().int().positive().default(NEARBY_RADIUS_M),
@@ -38,6 +39,7 @@ export const config = Object.freeze({
   logLevel: env.LOG_LEVEL,
   databaseUrl: env.DATABASE_URL,
   sessionSecret: env.SESSION_SECRET,
+  photoStorage: env.PHOTO_STORAGE,
   photoStorageDir: env.PHOTO_STORAGE_DIR,
   settings: Object.freeze({
     nearbyRadiusM: env.NEARBY_RADIUS_M,

@@ -8,7 +8,7 @@ describe('database migrations (T-1.1, T-1.4, T-5.1)', () => {
   });
   afterAll(() => testDb.close());
 
-  it('creates every Sprint 1 table', async () => {
+  it('creates every table', async () => {
     const { rows } = await testDb.db.query(
       `SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY 1`,
     );
@@ -16,6 +16,7 @@ describe('database migrations (T-1.1, T-1.4, T-5.1)', () => {
       'admin_account',
       'destination',
       'hub_area',
+      'photo_file',
       'place',
       'served_destination',
       'session',

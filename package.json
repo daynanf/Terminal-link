@@ -30,7 +30,7 @@
     "db:seed:dev": "npm run seed:dev -w @terminallink/database",
     "db:import": "npm run import -w @terminallink/database --",
     "db:create-admin": "npm run create-admin -w @terminallink/database --",
-    "prepare": "husky"
+    "prepare": "node .husky/install.mjs"
   },
   "lint-staged": {
     "*.{js,jsx}": [
