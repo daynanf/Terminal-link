@@ -130,6 +130,25 @@ textarea {
   background: var(--color-surface);
 }
 
+/* Status labels: text first, colour second (NFR-2.5). Contrast >= 4.5:1 on white. */
+.status {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.status--closed {
+  color: var(--color-danger);
+  background: #fbeceb;
+}
+
+.status--outdated {
+  color: var(--color-warning);
+  background: #fdf3e1;
+}
+
 /* Temporary scaffold marker; delete together with components/Placeholder.jsx. */
 .placeholder {
   margin: var(--space-3);
