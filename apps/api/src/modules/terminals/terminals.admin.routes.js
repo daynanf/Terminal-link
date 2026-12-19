@@ -6,8 +6,11 @@
  *   POST   /api/v1/admin/terminals        create   -> 201 + record
  *   GET    /api/v1/admin/terminals/:id    one record
  *   PUT    /api/v1/admin/terminals/:id    update   -> 200 + record
+ *
+ * There is no DELETE: a terminal is closed, never removed (NFR-1.8).
  */
 import { Router } from 'express';
+import { parseId } from '../../lib/ids.js';
 import {
   createTerminal,
   getTerminal,
@@ -27,9 +30,9 @@ terminalsAdminRouter.post('/', async (req, res) => {
 });
 
 terminalsAdminRouter.get('/:terminalId', async (req, res) => {
-  res.json(await getTerminal(Number(req.params.terminalId)));
+  res.json(await getTerminal(parseId(req.params.terminalId, 'Terminal')));
 });
 
 terminalsAdminRouter.put('/:terminalId', async (req, res) => {
-  res.json(await updateTerminal(Number(req.params.terminalId), req.body));
+  res.json(await updateTerminal(parseId(req.params.terminalId, 'Terminal'), req.body));
 });

@@ -1,16 +1,15 @@
--- Owner: T-1.1 (Hubeib Endris)
--- Write the SQL under "Up Migration" and the exact reverse under "Down Migration" (DROP TABLE ...).
--- Rule: once this migration has run on the shared staging database, NEVER edit it: add a new migration
--- with `npm run db:new-migration -- <name>`.
---
--- Table destination: where taxis depart to (SRS Table 3.19).
---   id        integer generated always as identity primary key
---   name_en   text not null, <= 80 chars
---   name_am   text not null, <= 80 chars
---   unique (lower(name_en)) to avoid duplicates such as 'Megenagna' and 'megenagna'
+-- Destination: where taxis depart to, in Amharic and English (SRS Table 3.19).
+-- Owner: T-1.1 (Hubeib Endris).
+-- Once this migration has run on staging it is frozen: change the schema with a NEW migration.
 
 -- Up Migration
--- TODO(T-1.1)
+CREATE TABLE destination (
+  id      integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name_en text NOT NULL CHECK (char_length(name_en) BETWEEN 1 AND 80),
+  name_am text NOT NULL CHECK (char_length(name_am) BETWEEN 1 AND 80)
+);
+
+CREATE UNIQUE INDEX destination_name_en_key ON destination (lower(name_en));
 
 -- Down Migration
--- TODO(T-1.1)
+DROP TABLE destination;

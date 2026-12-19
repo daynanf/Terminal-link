@@ -24,3 +24,5 @@ export const listHubs = () => apiRequest('/admin/hubs');
 /** multipart/form-data: let the browser set the Content-Type boundary. */
 export const uploadPhoto = (terminalId, formData) =>
   apiRequest(`/admin/terminals/${terminalId}/photos`, { method: 'POST', body: formData });
+
+export const listPhotos = (terminalId) => apiRequest(`/admin/terminals/${terminalId}/photos`);

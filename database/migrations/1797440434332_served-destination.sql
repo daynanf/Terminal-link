@@ -1,19 +1,18 @@
--- Owner: T-1.1 (Hubeib Endris)
--- Write the SQL under "Up Migration" and the exact reverse under "Down Migration" (DROP TABLE ...).
--- Rule: once this migration has run on the shared staging database, NEVER edit it: add a new migration
--- with `npm run db:new-migration -- <name>`.
---
--- Table served_destination: association class Terminal x Destination with the boarding point note
--- (SRS Figure 3.5, FR26).
---   terminal_id        integer not null references terminal(id)
---   destination_id     integer not null references destination(id)
---   boarding_note_en   text, <= 120 chars
---   boarding_note_am   text, <= 120 chars
---   primary key (terminal_id, destination_id)
--- Index: (destination_id) - search finds every terminal serving a destination (FR6).
+-- ServedDestination: association class Terminal x Destination with the boarding point note
+-- (SRS Figure 3.5, FR26). Owner: T-1.1 (Hubeib Endris).
+-- Once this migration has run on staging it is frozen: change the schema with a NEW migration.
 
 -- Up Migration
--- TODO(T-1.1)
+CREATE TABLE served_destination (
+  terminal_id      integer NOT NULL REFERENCES terminal (id) ON DELETE CASCADE,
+  destination_id   integer NOT NULL REFERENCES destination (id),
+  boarding_note_en text CHECK (char_length(boarding_note_en) <= 120),
+  boarding_note_am text CHECK (char_length(boarding_note_am) <= 120),
+  PRIMARY KEY (terminal_id, destination_id)
+);
+
+-- Search finds every terminal serving a destination (FR6).
+CREATE INDEX served_destination_destination_id_idx ON served_destination (destination_id);
 
 -- Down Migration
--- TODO(T-1.1)
+DROP TABLE served_destination;

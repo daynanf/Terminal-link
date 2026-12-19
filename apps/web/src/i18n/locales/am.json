@@ -1,35 +1,59 @@
 {
   "app": {
-    "name": "TerminalLink"
+    "name": "TerminalLink",
+    "tagline": "የተረጋገጡ የሚኒባስ ታክሲ ተርሚናሎችን ያግኙ"
   },
   "nav": {
     "home": "ካርታ",
-    "about": "ስለ ተርሚናል ሊንክ"
+    "about": "ስለ ተርሚናል ሊንክ",
+    "skipToContent": "ወደ ዋናው ይዘት እለፍ",
+    "label": "ዋና ማውጫ"
   },
   "disclaimer": {
     "nonOfficial": "ተርሚናል ሊንክ የተማሪዎች ፕሮጀክት ነው፤ የአዲስ አበባ ትራንስፖርት ቢሮ ይፋዊ አገልግሎት አይደለም"
   },
   "common": {
-    "loading": "በመጫን ላይ…"
+    "loading": "በመጫን ላይ…",
+    "retry": "እንደገና ሞክር",
+    "close": "ዝጋ",
+    "cancel": "ተወው",
+    "back": "ተመለስ",
+    "error": "የሆነ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።"
+  },
+  "errors": {
+    "loadFailed": "ተርሚናሎቹን መጫን አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።"
   },
   "locator": {
     "permissionPurpose": "በአቅራቢያዎ ያሉ የታክሲ ተርሚናሎችን ለማሳየት",
+    "locating": "በአቅራቢያዎ ያሉ የታክሲ ተርሚናሎችን ለማሳየት አካባቢዎን በመፈለግ ላይ…",
+    "privacyNote": "አካባቢዎ በስልክዎ ላይ ብቻ ይቀራል፤ ወደ ተርሚናል ሊንክ አይላክም።",
     "unavailable": "አካባቢዎን ማግኘት አልተቻለም – በመድረሻ ወይም በቦታ ስም ይፈልጉ",
     "outsidePilotArea": "ከሙከራ ቦታው ክልል ውጭ ነዎት",
-    "nearbyHeading": "በአቅራቢያ ያሉ ተርሚናሎች (በ{{km}} ኪ.ሜ ውስጥ)"
+    "nearbyHeading": "በአቅራቢያ ያሉ ተርሚናሎች (በ{{km}} ኪ.ሜ ውስጥ)",
+    "nearestHeading": "በጣም ቅርብ ተርሚናሎች",
+    "tryAgain": "አካባቢዬን እንደገና ሞክር",
+    "noTerminals": "እስካሁን ምንም ተርሚናል የለም።"
   },
   "map": {
-    "unavailable": "ካርታው አይገኝም"
+    "unavailable": "ካርታው አይገኝም",
+    "yourPosition": "የእርስዎ ቦታ",
+    "label": "የታክሲ ተርሚናሎች ካርታ"
   },
   "search": {
     "placeholder": "መድረሻ ወይም ቦታ ይፈልጉ",
+    "label": "በመድረሻ፣ በቦታ ወይም በተርሚናል ስም ይፈልጉ",
     "groups": {
       "destinations": "መድረሻዎች",
       "places": "ቦታዎች",
       "terminals": "ተርሚናሎች"
     },
     "noResult": "ለ'{{text}}' ምንም ተርሚናል አልተገኘም",
-    "pilotHubs": "የሙከራ ማዕከላት"
+    "pilotHubs": "የሙከራ ማዕከላት",
+    "resultsForDestination": "ወደ {{name}} ታክሲ የሚጭኑ ተርሚናሎች",
+    "resultsForPlace": "ከ{{name}} በ{{km}} ኪ.ሜ ውስጥ ያሉ ተርሚናሎች",
+    "noTerminalsNearPlace": "ከ{{name}} በ{{km}} ኪ.ሜ ውስጥ ክፍት ተርሚናል የለም።",
+    "onlyClosed": "ወደ {{name}} የሚሄዱ ታክሲዎች ይጭኑ የነበሩት፦",
+    "clear": "ፍለጋውን አጽዳ"
   },
   "terminal": {
     "mayBeOutdated": "መረጃው ጊዜ ያለፈበት ሊሆን ይችላል",
@@ -43,7 +67,23 @@
     },
     "destinations": "የሚሄድባቸው መድረሻዎች",
     "distance": "{{distance}} ርቀት",
-    "alternatives": "ለተመሳሳይ መድረሻዎች ቅርብ የሆኑ ክፍት ተርሚናሎች"
+    "alternatives": "በአቅራቢያው ያሉ ክፍት ተርሚናሎች",
+    "photoAlt": "የ{{name}} ፎቶ፣ የተነሳው {{date}}",
+    "noPhoto": "እስካሁን ፎቶ የለም",
+    "status": {
+      "Active": "ክፍት",
+      "Closed": "ዝግ",
+      "Draft": "ረቂቅ"
+    },
+    "hub": "ማዕከል፦ {{name}}",
+    "details": "የተርሚናል ዝርዝር",
+    "notFound": "ይህ ተርሚናል ከእንግዲህ አይገኝም።",
+    "photoTaken": "ፎቶው የተነሳው {{date}}",
+    "loadFailed": "የዚህን ተርሚናል መረጃ መጫን አልተቻለም።"
+  },
+  "units": {
+    "m": "{{value}} ሜ",
+    "km": "{{value}} ኪ.ሜ"
   },
   "admin": {
     "signIn": {
@@ -51,19 +91,92 @@
       "email": "ኢሜይል",
       "password": "የይለፍ ቃል",
       "submit": "ግባ",
-      "failed": "ኢሜይል ወይም የይለፍ ቃል ትክክል አይደለም"
+      "failed": "ኢሜይል ወይም የይለፍ ቃል ትክክል አይደለም። ከ5 ያልተሳኩ ሙከራዎች በኋላ መግባት ለ30 ደቂቃ ይታገዳል።"
     },
+    "signOut": "ውጣ",
     "terminals": {
       "title": "ተርሚናሎች",
       "new": "አዲስ ተርሚናል",
-      "save": "አስቀምጥ"
-    }
+      "edit": "አስተካክል",
+      "save": "አስቀምጥ",
+      "saved": "ተቀምጧል።",
+      "empty": "እስካሁን ምንም ተርሚናል የለም።",
+      "columns": {
+        "name": "ስም",
+        "hub": "ማዕከል",
+        "status": "ሁኔታ",
+        "lastVerified": "መጨረሻ የተረጋገጠው"
+      }
+    },
+    "editor": {
+      "titleNew": "አዲስ ተርሚናል",
+      "titleEdit": "ተርሚናል አስተካክል",
+      "sections": {
+        "names": "ስሞች",
+        "location": "ቦታ",
+        "destinations": "መድረሻዎች",
+        "photo": "ፎቶ",
+        "verification": "ማረጋገጫ"
+      },
+      "addDestination": "መድረሻ ጨምር",
+      "removeDestination": "አስወግድ",
+      "newDestination": "አዲስ መድረሻ",
+      "createDestination": "መድረሻ ፍጠር",
+      "pickOnMap": "ቦታውን ለመወሰን ካርታውን ይንኩ ወይም ምልክቱን ይጎትቱ።",
+      "photoHelp": "የቦታው ፎቶ (JPEG ወይም PNG፣ ከ5 ሜባ ያልበለጠ)",
+      "photoReminder": "ከመጫንዎ በፊት የሰዎችን ፊት እና የተሽከርካሪ ሰሌዳ ቁጥሮችን ይቁረጡ።",
+      "existingPhotos": "ፎቶዎች",
+      "chooseDestination": "መድረሻ ይምረጡ",
+      "chooseHub": "ማዕከል ይምረጡ",
+      "saveFailed": "ማስቀመጥ አልተቻለም። ምልክት የተደረገባቸውን መስኮች ያረጋግጡ።",
+      "pinOutside": "ያ ነጥብ ከአዲስ አበባ ውጭ ነው። በከተማው ውስጥ ያለ ነጥብ ይምረጡ።",
+      "backToList": "ወደ ተርሚናሎች ዝርዝር ተመለስ",
+      "noPhotos": "እስካሁን ፎቶ የለም።",
+      "loadFailed": "ተርሚናሉን መጫን አልተቻለም።"
+    },
+    "signedInAs": "የገቡት በ{{name}} ስም ነው",
+    "sessionCheckFailed": "የመግቢያ ሁኔታዎን ማረጋገጥ አልተቻለም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ።"
+  },
+  "fields": {
+    "nameEn": "የእንግሊዝኛ ስም",
+    "nameAm": "የአማርኛ ስም",
+    "hubId": "ማዕከል",
+    "hub": "ማዕከል",
+    "lat": "ኬክሮስ",
+    "lng": "ኬንትሮስ",
+    "locationDescriptionEn": "የቦታ መግለጫ (እንግሊዝኛ)",
+    "locationDescriptionAm": "የቦታ መግለጫ (አማርኛ)",
+    "status": "ሁኔታ",
+    "closedDate": "የተዘጋበት ቀን",
+    "lastVerifiedDate": "መጨረሻ የተረጋገጠበት ቀን",
+    "verificationSource": "ምንጭ",
+    "servedDestinations": "መድረሻዎች",
+    "destinationId": "መድረሻ",
+    "destination": "መድረሻ",
+    "boardingNoteEn": "የመሳፈሪያ ማስታወሻ (እንግሊዝኛ)",
+    "boardingNoteAm": "የመሳፈሪያ ማስታወሻ (አማርኛ)",
+    "photo": "ፎቶ",
+    "takenDate": "ፎቶው የተነሳበት ቀን",
+    "email": "ኢሜይል",
+    "password": "የይለፍ ቃል",
+    "verificationReference": "የሪፖርት ማጣቀሻ"
   },
   "validation": {
     "required": "{{field}} ያስፈልጋል",
+    "invalid": "{{field}}፦ ልክ ያልሆነ እሴት",
+    "number": "{{field}} ቁጥር መሆን አለበት",
     "outsideAddisAbaba": "{{field}}፦ ቦታው በአዲስ አበባ ውስጥ መሆን አለበት",
     "tooLong": "{{field}}፦ ከ{{max}} ፊደላት መብለጥ የለበትም",
-    "futureDate": "{{field}}፦ ቀኑ ወደፊት መሆን አይችልም"
+    "invalidDate": "{{field}}፦ ቀን ያስገቡ (ዓዓዓዓ-ወወ-ቀቀ)",
+    "futureDate": "{{field}}፦ ቀኑ ወደፊት መሆን አይችልም",
+    "ethiopicRequired": "{{field}} በአማርኛ (በግዕዝ ፊደል) መጻፍ አለበት",
+    "destinationsRequired": "ቢያንስ አንድ መድረሻ ይጨምሩ",
+    "duplicate": "{{field}}፦ ሁለት ጊዜ ተዘርዝሯል",
+    "notFound": "{{field}}፦ አልተገኘም",
+    "alreadyExists": "{{field}}፦ አስቀድሞ አለ",
+    "photoType": "{{field}} JPEG ወይም PNG ምስል መሆን አለበት",
+    "photoTooLarge": "{{field}} ከ5 ሜባ ይበልጣል",
+    "photoRequired": "ለክፍት ተርሚናል የቦታ ፎቶ ይጨምሩ"
   },
   "notFound": {
     "title": "ገጹ አልተገኘም",
@@ -72,6 +185,7 @@
   "about": {
     "title": "ስለ ተርሚናል ሊንክ",
     "body": "ተርሚናል ሊንክ የአዲስ አበባ ዩኒቨርሲቲ፣ የኮምፒውተር ሳይንስ ትምህርት ክፍል፣ የቡድን 2 የተማሪዎች ፕሮጀክት ነው። የአዲስ አበባ ትራንስፖርት ቢሮ ይፋዊ አገልግሎት አይደለም። የተርሚናል መረጃዎቹ በቡድኑ ተሰብስበው የተረጋገጡ ናቸው።",
+    "privacy": "አካባቢዎ በስልክዎ ላይ ብቻ ይቀራል። ተርሚናል ሊንክ ቦታዎን አይቀበልም፣ አያከማችም።",
     "mapData": "የካርታ መረጃ © OpenStreetMap አበርካቾች (ODbL)። የካርታ ምስሎች፦ OpenFreeMap።"
   }
 }

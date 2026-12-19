@@ -1,17 +1,18 @@
--- Owner: T-5.1 (Hubeib Endris)
--- Write the SQL under "Up Migration" and the exact reverse under "Down Migration" (DROP TABLE ...).
--- Rule: once this migration has run on the shared staging database, NEVER edit it: add a new migration
--- with `npm run db:new-migration -- <name>`.
---
--- Table place: gazetteer of neighbourhoods and landmarks for search without location (US-05, FR26).
---   id        integer generated always as identity primary key
---   name_en   text not null, <= 80 chars
---   name_am   text not null, <= 80 chars
---   type      text not null CHECK (type in ('Neighbourhood','Landmark'))
---   lat, lng  numeric(9,6) not null, same Addis Ababa CHECKs as terminal
+-- Place: gazetteer of neighbourhoods and landmarks for search without location (US-05, FR26).
+-- Owner: T-5.1 (Hubeib Endris).
+-- Once this migration has run on staging it is frozen: change the schema with a NEW migration.
 
 -- Up Migration
--- TODO(T-5.1)
+CREATE TABLE place (
+  id      integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name_en text NOT NULL CHECK (char_length(name_en) BETWEEN 1 AND 80),
+  name_am text NOT NULL CHECK (char_length(name_am) BETWEEN 1 AND 80),
+  type    text NOT NULL CHECK (type IN ('Neighbourhood', 'Landmark')),
+  lat     numeric(9, 6) NOT NULL CHECK (lat BETWEEN 8.83 AND 9.10),
+  lng     numeric(9, 6) NOT NULL CHECK (lng BETWEEN 38.65 AND 38.91)
+);
+
+CREATE UNIQUE INDEX place_name_en_key ON place (lower(name_en));
 
 -- Down Migration
--- TODO(T-5.1)
+DROP TABLE place;

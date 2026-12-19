@@ -27,7 +27,3 @@ export const unauthorized = () => new HttpError(401, 'UNAUTHORIZED', 'Sign in re
 export const forbidden = () => new HttpError(403, 'FORBIDDEN', 'Not allowed.');
 export const notFound = (what = 'Resource') =>
   new HttpError(404, 'NOT_FOUND', `${what} not found.`);
-
-/** Placeholder used by stub routes until their task is done. Remove the call when you implement the route. */
-export const notImplemented = (taskId) =>
-  new HttpError(501, 'NOT_IMPLEMENTED', `Not implemented yet (${taskId}).`);

@@ -1,9 +1,21 @@
 /**
- * Banner "Location unavailable – search by destination or place" + focus on the search box
- * (FR4, US-02 AC3, US-05). Shown when permission is denied, unavailable, or no fix in 10 s.
- * Must never leave an empty screen (NFR-6.1).
- * Owner: T-5.3 (Beza Berhanu). Text key: locator.unavailable.
+ * "Location unavailable – search by destination or place" (FR4, US-02 AC3, T-5.3). Shown when the
+ * permission is denied, no position is available, or none arrives within 10 s. The page also moves
+ * focus to the search box, so the passenger can type at once and is never left with an empty
+ * screen (NFR-6.1).
  */
-export function LocationUnavailableBanner() {
-  return null;
+import { useTranslation } from 'react-i18next';
+
+export function LocationUnavailableBanner({ onRetry }) {
+  const { t } = useTranslation();
+  return (
+    <div className="banner" role="status">
+      <span>{t('locator.unavailable')}</span>
+      {onRetry ? (
+        <button type="button" className="banner__action" onClick={onRetry}>
+          {t('locator.tryAgain')}
+        </button>
+      ) : null}
+    </div>
+  );
 }

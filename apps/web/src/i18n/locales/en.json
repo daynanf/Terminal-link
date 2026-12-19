@@ -1,35 +1,59 @@
 {
   "app": {
-    "name": "TerminalLink"
+    "name": "TerminalLink",
+    "tagline": "Find verified minibus taxi terminals"
   },
   "nav": {
     "home": "Map",
-    "about": "About TerminalLink"
+    "about": "About TerminalLink",
+    "skipToContent": "Skip to content",
+    "label": "Main"
   },
   "disclaimer": {
     "nonOfficial": "TerminalLink is a student project, not an official AATB service"
   },
   "common": {
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "retry": "Try again",
+    "close": "Close",
+    "cancel": "Cancel",
+    "back": "Back",
+    "error": "Something went wrong. Please try again."
+  },
+  "errors": {
+    "loadFailed": "Could not load the terminals. Check your connection and try again."
   },
   "locator": {
     "permissionPurpose": "to show taxi terminals near you",
+    "locating": "Finding your location to show taxi terminals near you…",
+    "privacyNote": "Your location stays on your phone; it is never sent to TerminalLink.",
     "unavailable": "Location unavailable – search by destination or place",
     "outsidePilotArea": "You are outside the pilot area",
-    "nearbyHeading": "Nearby terminals (within {{km}} km)"
+    "nearbyHeading": "Nearby terminals (within {{km}} km)",
+    "nearestHeading": "Nearest terminals",
+    "tryAgain": "Try my location again",
+    "noTerminals": "No terminals are available yet."
   },
   "map": {
-    "unavailable": "Map unavailable"
+    "unavailable": "Map unavailable",
+    "yourPosition": "Your position",
+    "label": "Map of taxi terminals"
   },
   "search": {
     "placeholder": "Search destination or place",
+    "label": "Search by destination, place or terminal",
     "groups": {
       "destinations": "Destinations",
       "places": "Places",
       "terminals": "Terminals"
     },
     "noResult": "No terminal found for '{{text}}'",
-    "pilotHubs": "Pilot hub areas"
+    "pilotHubs": "Pilot hub areas",
+    "resultsForDestination": "Terminals with taxis to {{name}}",
+    "resultsForPlace": "Terminals within {{km}} km of {{name}}",
+    "noTerminalsNearPlace": "No open terminal within {{km}} km of {{name}}.",
+    "onlyClosed": "Taxis to {{name}} used to load at:",
+    "clear": "Clear search"
   },
   "terminal": {
     "mayBeOutdated": "May be outdated",
@@ -43,7 +67,23 @@
     },
     "destinations": "Destinations served",
     "distance": "{{distance}} away",
-    "alternatives": "Nearest open terminals for the same destinations"
+    "alternatives": "Open terminals nearby",
+    "photoAlt": "Photo of {{name}}, taken {{date}}",
+    "noPhoto": "No photo yet",
+    "status": {
+      "Active": "Open",
+      "Closed": "Closed",
+      "Draft": "Draft"
+    },
+    "hub": "Hub: {{name}}",
+    "details": "Terminal details",
+    "notFound": "This terminal is no longer available.",
+    "photoTaken": "Photo taken {{date}}",
+    "loadFailed": "Could not load this terminal."
+  },
+  "units": {
+    "m": "{{value}} m",
+    "km": "{{value}} km"
   },
   "admin": {
     "signIn": {
@@ -51,19 +91,92 @@
       "email": "Email",
       "password": "Password",
       "submit": "Sign in",
-      "failed": "Email or password is incorrect"
+      "failed": "Email or password is incorrect. After 5 failed attempts, sign-in is blocked for 30 minutes."
     },
+    "signOut": "Sign out",
     "terminals": {
       "title": "Terminals",
       "new": "New terminal",
-      "save": "Save"
-    }
+      "edit": "Edit",
+      "save": "Save",
+      "saved": "Saved.",
+      "empty": "No terminals yet.",
+      "columns": {
+        "name": "Name",
+        "hub": "Hub",
+        "status": "Status",
+        "lastVerified": "Last verified"
+      }
+    },
+    "editor": {
+      "titleNew": "New terminal",
+      "titleEdit": "Edit terminal",
+      "sections": {
+        "names": "Names",
+        "location": "Location",
+        "destinations": "Destinations",
+        "photo": "Photo",
+        "verification": "Verification"
+      },
+      "addDestination": "Add destination",
+      "removeDestination": "Remove",
+      "newDestination": "New destination",
+      "createDestination": "Create destination",
+      "pickOnMap": "Tap the map or drag the pin to set the location.",
+      "photoHelp": "Site photo (JPEG or PNG, at most 5 MB)",
+      "photoReminder": "Crop faces and number plates before uploading.",
+      "existingPhotos": "Photos",
+      "chooseDestination": "Choose a destination",
+      "chooseHub": "Choose a hub",
+      "saveFailed": "Could not save. Check the highlighted fields.",
+      "pinOutside": "That point is outside Addis Ababa. Pick a point inside the city.",
+      "backToList": "Back to terminals",
+      "noPhotos": "No photos yet.",
+      "loadFailed": "Could not load the terminal."
+    },
+    "signedInAs": "Signed in as {{name}}",
+    "sessionCheckFailed": "Could not check your session. Check the connection and try again."
+  },
+  "fields": {
+    "nameEn": "English name",
+    "nameAm": "Amharic name",
+    "hubId": "Hub",
+    "hub": "Hub",
+    "lat": "Latitude",
+    "lng": "Longitude",
+    "locationDescriptionEn": "Location description (English)",
+    "locationDescriptionAm": "Location description (Amharic)",
+    "status": "Status",
+    "closedDate": "Closed since",
+    "lastVerifiedDate": "Last verified",
+    "verificationSource": "Source",
+    "servedDestinations": "Destinations",
+    "destinationId": "Destination",
+    "destination": "Destination",
+    "boardingNoteEn": "Boarding note (English)",
+    "boardingNoteAm": "Boarding note (Amharic)",
+    "photo": "Photo",
+    "takenDate": "Photo date",
+    "email": "Email",
+    "password": "Password",
+    "verificationReference": "Report reference"
   },
   "validation": {
     "required": "{{field}} is required",
+    "invalid": "{{field}}: invalid value",
+    "number": "{{field}} must be a number",
     "outsideAddisAbaba": "{{field}}: location must be inside Addis Ababa",
     "tooLong": "{{field}}: at most {{max}} characters",
-    "futureDate": "{{field}}: date cannot be in the future"
+    "invalidDate": "{{field}}: enter a date (YYYY-MM-DD)",
+    "futureDate": "{{field}}: date cannot be in the future",
+    "ethiopicRequired": "{{field}} must be written in Amharic (Ethiopic script)",
+    "destinationsRequired": "Add at least one destination",
+    "duplicate": "{{field}}: listed twice",
+    "notFound": "{{field}}: not found",
+    "alreadyExists": "{{field}}: already exists",
+    "photoType": "{{field}} must be a JPEG or PNG image",
+    "photoTooLarge": "{{field}} is larger than 5 MB",
+    "photoRequired": "Add a site photo for an open terminal"
   },
   "notFound": {
     "title": "Page not found",
@@ -72,6 +185,7 @@
   "about": {
     "title": "About TerminalLink",
     "body": "TerminalLink is a student project of Group 2, Department of Computer Science, Addis Ababa University. It is not an official service of the Addis Ababa Transport Bureau (AATB). Terminal information is collected and verified by the team.",
+    "privacy": "Your location stays on your phone. TerminalLink never receives or stores your position.",
     "mapData": "Map data © OpenStreetMap contributors (ODbL). Map tiles by OpenFreeMap."
   }
 }

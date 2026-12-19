@@ -1,28 +1,67 @@
 /**
  * Imports the pilot data files in database/data/pilot into PostgreSQL.
  *   npm run db:import -- --dry-run     validate only, write nothing
- *   npm run db:import                  insert / update
+ *   npm run db:import                  insert / update (matched by English name)
+ *   npm run db:import -- --dir <path>  use another folder with the same four files
  *
- * Owners: T-1.5 (Biniam Wale); places part T-5.1 (Hubeib Endris).
+ * Owners: T-1.5 (Biniam Wale); places T-5.1 (Hubeib Endris).
  *
- * Input files (UTF-8, GeoJSON coordinates are [longitude, latitude]):
- *   hubs.json            [{ "nameEn": "Piassa", "nameAm": "ፒያሳ" }, ...]
- *   destinations.json    [{ "nameEn": "Megenagna", "nameAm": "መገናኛ" }, ...]
- *   terminals.geojson    FeatureCollection; each Feature.properties:
- *       nameEn, nameAm, hub (nameEn of a hub), locationDescriptionEn, locationDescriptionAm,
- *       lastVerifiedDate (YYYY-MM-DD), verificationSource ("FieldVisit" | "OpenDataImport"),
- *       status ("Active" | "Closed" | "Draft"), closedDate,
- *       servedDestinations: [{ "destination": "Megenagna", "boardingNoteEn": "...", "boardingNoteAm": "..." }]
- *   places.geojson       FeatureCollection; properties: nameEn, nameAm, type ("Neighbourhood" | "Landmark")
+ * Files (UTF-8; GeoJSON coordinates are [longitude, latitude]):
+ *   hubs.json          [{ "nameEn": "...", "nameAm": "..." }]
+ *   destinations.json  [{ "nameEn": "...", "nameAm": "..." }]
+ *   terminals.geojson  FeatureCollection of Points; properties: nameEn, nameAm, hub (English hub name),
+ *                      locationDescriptionEn/Am, status, closedDate, lastVerifiedDate (YYYY-MM-DD),
+ *                      verificationSource ("FieldVisit" | "OpenDataImport"),
+ *                      servedDestinations: [{ destination (English name), boardingNoteEn, boardingNoteAm }]
+ *   places.geojson     FeatureCollection of Points; properties: nameEn, nameAm, type (Neighbourhood | Landmark)
  *
- * Rules:
- *  - validate every terminal with validateTerminalInput() from @terminallink/shared; print ALL errors with
- *    the file and feature number, and import nothing if any record is invalid;
- *  - GTFS-derived or other open-data points: verificationSource OpenDataImport => status Draft (FR27, BR-15);
- *  - match existing rows by nameEn so the import can be re-run without duplicates;
- *  - one transaction for the whole import (all or nothing).
- *
- * TODO(T-1.5): implement.
+ * ONLY real field data goes into these files (team commitment, Agile spec §6.4).
  */
-console.error('Not implemented yet: pilot data import (T-1.5).');
-process.exit(1);
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+
+const envFile = fileURLToPath(new URL('../../.env', import.meta.url));
+if (existsSync(envFile)) process.loadEnvFile(envFile);
+
+const { values } = parseArgs({
+  options: { 'dry-run': { type: 'boolean', default: false }, dir: { type: 'string' } },
+});
+const directory = values.dir
+  ? resolve(values.dir)
+  : fileURLToPath(new URL('../data/pilot', import.meta.url));
+
+function readJson(file, fallback) {
+  const path = join(directory, file);
+  return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : fallback;
+}
+
+const data = {
+  hubs: readJson('hubs.json', []),
+  destinations: readJson('destinations.json', []),
+  terminals: readJson('terminals.geojson', { features: [] }),
+  places: readJson('places.geojson', { features: [] }),
+};
+
+// Imported after the environment is loaded, because the API reads its configuration on import.
+const { importPilotData } = await import('@terminallink/api/pilot-import');
+const { closePool } = await import('@terminallink/api/db');
+
+try {
+  const { errors, counts } = await importPilotData(data, { dryRun: values['dry-run'] });
+  if (errors.length > 0) {
+    console.error(`Nothing was imported. ${errors.length} problem(s):`);
+    for (const e of errors) console.error(`  ${e.file} #${e.item}: ${e.field} -> ${e.messageKey}`);
+    process.exitCode = 1;
+  } else {
+    const summary = Object.entries(counts)
+      .map(([name, n]) => `${n} ${name}`)
+      .join(', ');
+    console.log(
+      `${values['dry-run'] ? 'Valid (dry run, nothing written)' : 'Imported'}: ${summary}.`,
+    );
+  }
+} finally {
+  await closePool();
+}
