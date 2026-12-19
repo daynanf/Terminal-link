@@ -30,5 +30,9 @@
     "@electric-sql/pglite": "^0.6.3",
     "supertest": "^7.3.2",
     "vitest": "^5.1.2"
+  },
+  "exports": {
+    "./pilot-import": "./src/modules/import/pilotImport.js",
+    "./db": "./src/db/pool.js"
   }
 }
