@@ -62,23 +62,27 @@ planned.
 The full acceptance criteria (Given/When/Then) are in the Agile spec, Table 2.1. **Each acceptance
 criterion needs at least one test** (NFR-7.3).
 
-### Where we start
+### Status
 
-This repository is a **working skeleton**. You can install it, run it, lint it and test it today, and
-CI is green.
+**All the Sprint 1 code is written and tested** on the branch `feat/sprint-1-implementation`: the
+database, the admin and public API, the passenger site (locator, map, search, detail card) and the
+admin site (sign-in, terminal list, editor). `npm run check` is green: formatting, lint, i18n, about
+240 tests and the production build.
 
-- The tooling is done for you: monorepo, lint, format, tests, CI and the dev server.
-- The shared rules from the SRS are already written: constants, enums and the API contract.
-- Every Sprint 1 file already exists as a **stub**. Its header names the task ID, the owner and the
-  rules it must meet. Your job is to replace the stub with the real code.
+What code cannot do, and the team still has to do before the sprint review:
 
-Stubs are marked with `TODO(T-x.x)`. Stub API routes answer `501 NOT_IMPLEMENTED (T-x.x)`. Unbuilt
-screens show a dashed "to be built in T-x.x" box. When you finish a task, **remove its TODOs and
-placeholders**. Find what is left with:
+| Task                | Still to do                                                                               |
+| ------------------- | ----------------------------------------------------------------------------------------- |
+| T-1.6, T-4.3, T-5.1 | Enter the **real field data**: terminals, destinations, places (`database/data/pilot/`)   |
+| T-2.6               | Choose the host and **deploy staging** ([docs/deployment.md](docs/deployment.md))         |
+| T-3.4               | Run the **responsive QA** checklist on real phones                                        |
+| T-5.5               | Run the **usability check** with at least 5 volunteers                                    |
+| T-5.4               | Rehearse the **sprint review demo**                                                       |
+| all                 | **Amharic review** of `am.json` and the Amharic guide by a native speaker (§14)           |
+| all                 | Code review: read the code of your own tasks, ask questions, and approve the pull request |
 
-```bash
-git grep -n "TODO(T-"
-```
+Each task's code sits in the files listed in §6, so every member can find, explain and present the
+work of their task.
 
 ---
 
@@ -106,7 +110,8 @@ cp .env.example .env             # Windows PowerShell: Copy-Item .env.example .e
 
 docker compose up -d db          # or start your own PostgreSQL and point DATABASE_URL at it
 npm run db:migrate               # create the tables
-npm run db:seed:dev              # DEV sample data (works once T-1.5 is merged)
+npm run db:seed:dev              # DEV sample data (never on staging)
+npm run db:create-admin -- --name "Dev Admin" --email dev@example.com   # for /admin
 
 npm run dev                      # API on :4000 and web on :5173 together
 ```
@@ -186,8 +191,7 @@ Three rules shape everything:
 
 ## 5. Repository structure
 
-This is the structure at the **end of Sprint 1**. Every file below already exists. Labels show the task
-that completes each file.
+This is the structure at the **end of Sprint 1**. Labels show the task each file belongs to.
 
 ```text
 Terminal-link/
@@ -206,24 +210,24 @@ Terminal-link/
 ├── scripts/check-i18n.js             fails if en.json and am.json keys differ
 │
 ├── packages/shared/                  @terminallink/shared: used by web, api and database
-│   ├── src/constants.js              SRS numbers: bbox, radii, 90 days, limits   ✅ done
-│   ├── src/enums.js                  TerminalStatus, VerificationSource, …       ✅ done
+│   ├── src/constants.js              SRS numbers: bbox, radii, 90 days, limits
+│   ├── src/enums.js                  TerminalStatus, VerificationSource, …
 │   ├── src/geo.js                    haversineMeters (T-2.3) · isInsideAddisAbaba (T-1.2)
 │   ├── src/schemas/terminal.schema.js  validateTerminalInput                     (T-1.2)
-│   └── test/                         constants ✅ · geo (T-2.5, T-1.7) · terminal.schema (T-1.7)
+│   └── test/                         constants · geo (T-2.5, T-1.7) · terminal.schema (T-1.7)
 │
 ├── apps/api/                         @terminallink/api: Express REST API
 │   ├── src/
-│   │   ├── server.js · app.js · routes.js                                        ✅ done
-│   │   ├── config/env.js             validated environment variables             ✅ done
-│   │   ├── db/pool.js                query() + withTransaction()                 ✅ done
-│   │   ├── lib/                      httpErrors.js · logger.js (PII redaction)   ✅ done
+│   │   ├── server.js · app.js · routes.js
+│   │   ├── config/env.js             validated environment variables
+│   │   ├── db/pool.js                query() + withTransaction()
+│   │   ├── lib/                      httpErrors.js · logger.js (PII redaction)
 │   │   ├── middleware/
-│   │   │   ├── errorHandler.js · notFound.js                                     ✅ done
+│   │   │   ├── errorHandler.js · notFound.js
 │   │   │   ├── requireAdmin.js       session check                               (T-1.4)
 │   │   │   └── rejectLocationParams.js  privacy guard                            (T-2.4)
 │   │   └── modules/
-│   │       ├── health/               GET /health                                 ✅ done
+│   │       ├── health/               GET /health
 │   │       ├── auth/                 admin sign-in/out, AuthController            (T-1.4)
 │   │       ├── terminals/
 │   │       │   ├── terminals.repository.js                                       (T-1.1)
@@ -235,7 +239,7 @@ Terminal-link/
 │   │       ├── hubs/                 repository (T-1.1) · admin routes (T-1.2)
 │   │       └── places/               repository                                  (T-5.1)
 │   └── test/
-│       ├── integration/              health ✅ · admin-terminals (T-1.7) · admin-session (T-1.4)
+│       ├── integration/              health · admin-terminals (T-1.7) · admin-session (T-1.4)
 │       │                             directory (T-2.5) · terminal-detail (T-3.3)
 │       ├── unit/                     photos.service (T-3.2)
 │       └── helpers/                  test DB, sign-in agent, factories
@@ -243,14 +247,14 @@ Terminal-link/
 ├── apps/web/                         @terminallink/web: React passenger + admin site
 │   ├── index.html · vite.config.js   (dev proxy /api → :4000; Vitest config)
 │   └── src/
-│       ├── main.jsx                                                              ✅ done
+│       ├── main.jsx
 │       ├── app/                      App · routes · AppLayout                    (T-2.1)
 │       ├── i18n/                     index.js · locales/en.json · locales/am.json (T-2.1, everyone adds keys)
 │       ├── styles/global.css         tokens, Ethiopic font, 44 px targets        (T-2.1)
-│       ├── lib/apiClient.js          fetch wrapper + ApiError                    ✅ done
-│       ├── lib/formatters.js         distance + date formatting                  (T-3.1)
+│       ├── lib/apiClient.js          fetch wrapper + ApiError
+│       ├── lib/formatters.js         distance + date (Ethiopian calendar in Amharic) (T-3.1)
 │       ├── services/                 directoryApi.js (T-2.3) · adminApi.js (T-1.3, T-1.4)
-│       ├── components/               StatusLabel (T-3.1) · Placeholder (delete at the end)
+│       ├── components/               StatusLabel (T-3.1)
 │       ├── pages/                    AboutPage (T-3.1) · NotFoundPage (T-2.1)
 │       └── features/
 │           ├── map/                  MapPage · BaseMap · TerminalMarkers · TerminalList (T-2.2)
@@ -274,11 +278,12 @@ Terminal-link/
 │   ├── import/import-pilot-data.js   loads data/pilot into the DB                (T-1.5, T-5.1)
 │   ├── data/pilot/                   hubs.json · destinations.json · terminals.geojson · places.geojson
 │   │                                 real field data only                        (T-1.6, T-4.3, T-5.1)
-│   └── scripts/                      migrate.js ✅ · run-sql.js ✅ · create-admin.js (T-1.4)
+│   └── scripts/                      migrate.js · run-sql.js · create-admin.js (T-1.4)
 │
 └── docs/
     ├── api-reference.md              the API contract (NFR-3.3); keep it in sync
-    ├── user-guide/                   passenger guide EN + AM                     (T-5.4)
+    ├── deployment.md                 staging hosting steps and smoke test        (T-2.6)
+    ├── user-guide/                   passenger guide EN + AM, admin guide        (T-5.4)
     └── sprint-1/                     responsive-qa-checklist (T-3.4) · usability-test-protocol (T-5.5)
                                       sprint-review-demo (T-5.4)
 ```
@@ -302,9 +307,8 @@ From Agile spec Table 3.1. Paths are relative to the repository root.
 | T-2.3 | 8     | LocatorController: permission, 10 s timeout, Haversine, 2→5 km→3 nearest, all on device | `apps/web/src/features/locator/`, `packages/shared/src/geo.js` (haversine), `services/directoryApi.js` |
 | T-2.6 | 4     | CI (done) + HTTPS staging deployment on free tier                                       | `.github/workflows/ci.yml`, host config files                                                          |
 
-T-2.1 is already **runnable**: the router, the i18n set-up and the layout are done. What remains: the
-header and menu (SRS Fig. 3.24), the Ethiopic font, lazy-loaded admin routes, and an error boundary.
-For T-2.6, CI is done. What remains: the staging deployment and the photo storage driver (see §14).
+For T-2.6, CI and the deployment guide are done. What remains: choosing the host and deploying, with a
+persistent disk (or an object-storage driver) for photos (see §14 and docs/deployment.md).
 
 ### Beza Berhanu (16 h)
 
@@ -373,7 +377,7 @@ with the agreed contract lets the others start.
 Days 1–2 (unblock everyone)
   T-1.1  migrations + repositories ─────────┬─► T-1.2 admin API ──► T-1.3 editor ──► T-1.6 data entry
   T-1.2  validateTerminalInput + bbox ──────┤                    └► T-1.5 import ──► T-4.3 / T-5.1 data
-  T-1.4  sign-in (admin routes are 501 until this lands)
+  T-1.4  sign-in (every admin route needs it)
   T-1.5  dev-seed.sql (gives everyone data) ┴─► T-2.4 directory ──► T-2.3 locator ──► T-2.2 map ──► T-5.3
   T-2.3  haversineMeters first (search needs it too)                 └► T-4.1 search ──► T-4.2 UI ──► T-5.2
   T-2.1  shell finished                                              T-3.2 detail API ──► T-3.1 card
@@ -467,8 +471,7 @@ writing new sentences. The Amharic file is a **draft**, and a native speaker mus
 - **Make traceability visible.** Mention the requirement in a comment or test name where a rule is
   implemented, for example `// FR3: widen to 5 km`. This is how we prove NFR-7.3 coverage.
 - **Comments explain _why_, not _what_.** Give every exported function a one-line JSDoc.
-- **Delete what you replace.** Remove the stub `TODO(T-x.x)`, `notImplemented(...)` and
-  `<Placeholder>` when you implement the real thing. Do not commit commented-out code.
+- **Delete what you replace.** Do not leave `TODO`s for finished work or commented-out code.
 - **Formatting is automatic.** Prettier and ESLint run on commit (husky) and in CI. Don't fight them.
   Fix the warnings.
 
@@ -569,16 +572,19 @@ npx vitest run src/features/search -w @terminallink/web   # one folder
   - web: next to the code, as `Something.test.jsx`;
   - API: `apps/api/test/{unit,integration}`;
   - shared code: `packages/shared/test`.
-- **The test lists are already written.** Each test file holds the story's acceptance criteria as
-  `it.todo(...)`. Replace each `todo` with a real test. Do not delete it. Add more tests as you find
-  edge cases.
+- **Every acceptance criterion has a test.** The test names quote the story or requirement
+  (`US-01 AC2`, `FR10`). Add a test for every bug you fix and every edge case you find.
 - **Name tests by behaviour:** `it('widens to 5 km when nothing is within 2 km')`.
 - **Pure logic needs unit tests:** `radiusRule`, `haversineMeters`, `normalizeText`,
   `searchController`, `validateTerminalInput`.
 - **Components get Testing Library tests.** Query by role and text, as a user would: `getByRole`,
   `getByText`. Do not test implementation details.
-- **API tests use supertest.** They run against a real PostgreSQL test database: set `DATABASE_URL` to
-  a separate database such as `terminallink_test`. CI provides one and runs the migrations first.
+- **API tests use supertest** against a real database built from the migrations:
+  - with `DATABASE_URL` set (CI), they use that PostgreSQL. **The tests drop and recreate its
+    `public` schema**, so point it at a test database such as `terminallink_test`, never at your
+    development data;
+  - without `DATABASE_URL`, they use PGlite (PostgreSQL compiled to WebAssembly) in memory, so
+    `npm test` works without installing PostgreSQL.
 - **The privacy test (T-2.5) is mandatory.** Spy on `fetch` during `locateNearby` and assert that no
   URL, header or body contains the coordinates. Also check DevTools → Network by hand before the
   sprint review.
@@ -670,9 +676,9 @@ Decide these in the first stand-up and record the outcome here.
 | 1   | **Staging host.** Suggestion: web on a static host (Netlify or Cloudflare Pages) with an `/api/*` rewrite to the API (e.g. Render), and PostgreSQL on a free cloud tier (e.g. Neon). Free API instances sleep, so the first request can be slow; check NFR-5.1. | T-2.6 Fikiretsion |
 | 2   | **Photo storage on staging.** Free server disks are wiped on redeploy, so use object storage through `modules/photos/storage/`.                                                                                                                                 | T-2.6 + T-3.2     |
 | 3   | **Amharic review.** `am.json` is a draft. A native speaker should check every string.                                                                                                                                                                           | T-2.1 + all       |
-| 4   | **Ethiopian-calendar dates in Amharic** (NFR-2.4). Gregorian dates until US-06.                                                                                                                                                                                 | T-3.1             |
-| 5   | **Sign-in lockout** (NFR-10.4). A stretch goal in Sprint 1, required before the pilot.                                                                                                                                                                          | T-1.4             |
-| 6   | **Bundle budget.** `maplibre-gl` is large; check the gzip size after T-2.2 against 500 KB.                                                                                                                                                                      | T-2.2             |
+| 4   | **Ethiopian-calendar dates in Amharic** (NFR-2.4). _Done in Sprint 1:_ Amharic shows e.g. "ኅዳር 3፣ 2019 ዓ.ም."; the team should confirm the format.                                                                                                               | T-3.1             |
+| 5   | **Sign-in lockout** (NFR-10.4). _Done in Sprint 1:_ 5 failures in 15 minutes lock the account for 30 minutes.                                                                                                                                                   | T-1.4             |
+| 6   | **Bundle budget.** _Measured:_ the first view loads about 160 KB gzip; the map engine (about 300 KB gzip) is a lazy chunk loaded after the page works.                                                                                                          | T-2.2             |
 
 ---
 
@@ -702,11 +708,17 @@ Decide these in the first stand-up and record the outcome here.
 - **`DATABASE_URL is not set`:** copy `.env.example` to `.env` in the repository root and fill it in.
 - **Port 5432 is busy:** another PostgreSQL is already running. Use it, or change the port in
   `docker-compose.yml` and in `DATABASE_URL`.
-- **Admin pages or API return 501:** that task has not been merged yet. The message names the task ID.
+- **`/admin` sends you back to sign-in:** create an administrator with `npm run db:create-admin`. After
+  5 wrong passwords the account is blocked for 30 minutes.
+- **API tests wiped my data:** `DATABASE_URL` pointed at your development database while testing. Use a
+  separate test database, or unset `DATABASE_URL` to test with PGlite.
 - **The pre-commit hook does not run:** run `npm install` again. It installs husky through `prepare`.
 - **Every line shows as changed on Windows:** set `git config core.autocrlf false`, then run
   `git rm --cached -r . && git reset --hard`. This discards uncommitted work, so commit or stash first.
-- **Amharic shows as boxes:** the Ethiopic font is not loaded yet (T-2.1).
+- **Amharic shows as boxes:** the Ethiopic font did not load; check that `@fontsource/noto-sans-ethiopic`
+  is installed (`npm install`).
+- **"Map unavailable":** the browser has no WebGL or cannot reach `tiles.openfreemap.org`. The list and
+  search still work.
 
 ---
 

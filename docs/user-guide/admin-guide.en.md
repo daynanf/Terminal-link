@@ -1,0 +1,59 @@
+# TerminalLink: administrator guide (English)
+
+For the team members who enter field-verified terminals (T-1.6, T-4.3). Sprint 1 features only.
+
+## Get an account
+
+An existing administrator, or whoever has database access, runs:
+
+```bash
+npm run db:create-admin -- --name "Your Name" --email you@example.com
+```
+
+It asks for a password of at least 10 characters. Passwords are stored only as bcrypt hashes.
+
+## Sign in
+
+Open `/admin/login`. Any failure shows the same message, whether the email or the password was wrong.
+**After 5 failed attempts within 15 minutes, the account is blocked for 30 minutes.** A session ends
+after 30 minutes without activity; sign in again and you return to the page you were on.
+
+## The terminal list
+
+`/admin/terminals` lists every terminal, Draft included, with its hub, status and last-verified
+date. Open terminals not verified for more than 90 days are marked **"May be outdated"**: plan a
+revisit.
+
+## Add or edit a terminal
+
+Use **New terminal**, or open a terminal's name. Fill in:
+
+| Section      | What to enter                                                                                                                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Names        | English name (unique) and Amharic name in Ethiopic script, at most 80 characters each                                                                                                         |
+| Location     | Hub; tap the map or drag the pin, or type the GPS latitude/longitude from the field visit (6 decimals). Points outside Addis Ababa are refused. Optional descriptions, at most 300 characters |
+| Destinations | At least one. Boarding notes at most 120 characters. A missing destination can be created here                                                                                                |
+| Photo        | JPEG or PNG, at most 5 MB, with the date it was taken                                                                                                                                         |
+| Verification | Status, last-verified date (not in the future), source; a report reference for approved reports                                                                                               |
+
+Rules the form checks before saving (the server checks them again):
+
+- **Draft** terminals are never shown to passengers. Use Draft until the field visit is done.
+- An **Active** (open) terminal needs a site photo.
+- A **Closed** terminal needs the date it closed. Closed terminals stay searchable with "Closed since
+  …", so passengers learn where to go instead. There is no delete.
+- Records from **open data** are always saved as Draft until someone verifies them in the field.
+
+Every error is shown in words next to its field, and the cursor moves to the first one.
+
+## Photos: privacy first
+
+- **Crop out faces and number plates before uploading** (ethics risk R5). The form reminds you.
+- The server shrinks the photo to at most 1600 px and removes all metadata, including the GPS
+  position of the camera.
+- Never commit raw field photos to Git.
+
+## Real data only
+
+Enter only what the team saw and measured on a field visit. Never estimate a coordinate, a destination
+or a date. Sample data in development is named `DEV …` and must never reach staging.
