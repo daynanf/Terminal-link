@@ -9,8 +9,12 @@ import { logger } from './lib/logger.js';
 import { createApiRouter } from './routes.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFoundHandler } from './middleware/notFound.js';
+import { createSessionMiddleware } from './middleware/session.js';
 
-export function createApp() {
+/**
+ * @param {{ sessionStore?: import('express-session').Store }} [options]  tests pass their own store
+ */
+export function createApp({ sessionStore } = {}) {
   const app = express();
 
   // Behind the hosting provider's HTTPS proxy in staging/production (NFR-10.1).
@@ -31,8 +35,8 @@ export function createApp() {
     }),
   );
 
-  // TODO(T-1.4): add express-session + connect-pg-simple here (cookie: httpOnly, sameSite 'lax',
-  // secure in production, rolling, maxAge = ADMIN_SESSION_IDLE_MINUTES).
+  // Admin sessions only: passengers never get a cookie (T-1.4).
+  app.use('/api/v1/admin', createSessionMiddleware({ store: sessionStore }));
 
   app.use('/api/v1', createApiRouter());
 
