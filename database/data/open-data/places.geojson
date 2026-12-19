@@ -1,0 +1,1085 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.739948, 9.040467] },
+      "properties": {
+        "nameEn": "Abacoran Sefer",
+        "nameAm": "አባኮራን ሰፈር",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357152"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.733386, 9.021273] },
+      "properties": {
+        "nameEn": "Abnet",
+        "nameAm": "አብነት",
+        "type": "Landmark",
+        "source": "OpenStreetMap node/5741184632"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.733281, 9.020336] },
+      "properties": {
+        "nameEn": "Abnet Square",
+        "nameAm": "አብነት አደባባይ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357062"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.728982, 9.038618] },
+      "properties": {
+        "nameEn": "Addis Ketema",
+        "nameAm": "አዲስ ከተማ ክፍለ ከተማ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/281214880"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.754034, 9.018305] },
+      "properties": {
+        "nameEn": "Ambassador",
+        "nameAm": "አምባሳደር",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357071"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.742394, 9.032303] },
+      "properties": {
+        "nameEn": "American Gibi",
+        "nameAm": "አሜሪካን ጊቢ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357151"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.763382, 9.032948] },
+      "properties": {
+        "nameEn": "Arat Kilo",
+        "nameAm": "አራት ኪሎ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/269468966"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.754713, 9.026407] },
+      "properties": {
+        "nameEn": "Aroge Kera",
+        "nameAm": "አሮጌ ቄራ አካባቢ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357105"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.748067, 9.034459] },
+      "properties": {
+        "nameEn": "Atekelet Tera",
+        "nameAm": "አትክልት ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357145"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.732236, 9.033982] },
+      "properties": {
+        "nameEn": "Autobus Tera",
+        "nameAm": "አውቶብስ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357127"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.775463, 9.02706] },
+      "properties": {
+        "nameEn": "Aware",
+        "nameAm": "አዋሬ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357195"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.768805, 9.010399] },
+      "properties": {
+        "nameEn": "Bambis",
+        "nameAm": "ባምቢስ",
+        "type": "Landmark",
+        "source": "OpenStreetMap node/3752876619"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.76667, 8.98333] },
+      "properties": {
+        "nameEn": "Bantyiketu",
+        "nameAm": "ባንትዪከቱ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/1150941137"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.747858, 8.997714] },
+      "properties": {
+        "nameEn": "Beg Tera",
+        "nameAm": "በግ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357038"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.75232, 9.016543] },
+      "properties": {
+        "nameEn": "Beherawi",
+        "nameAm": "ብሔራዊ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357087"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.758428, 8.998329] },
+      "properties": {
+        "nameEn": "Bekelo Bet",
+        "nameAm": "በቅሎ ቤት",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357039"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.740507, 9.026277] },
+      "properties": {
+        "nameEn": "Berberee Berenda",
+        "nameAm": "በርበሬ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357110"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.726404, 8.991896] },
+      "properties": {
+        "nameEn": "Besrat Gebriel",
+        "nameAm": "ብስራተ ገብርኤል",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357025"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.793396, 8.986718] },
+      "properties": {
+        "nameEn": "Bole",
+        "nameAm": "ቦሌ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/299163678"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.774756, 8.980797] },
+      "properties": {
+        "nameEn": "Bole Mikael",
+        "nameAm": "ቦሌ ሚካኤል አካባቢ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357186"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.739655, 9.029303] },
+      "properties": {
+        "nameEn": "Bomb Tera",
+        "nameAm": "ቦምብ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357092"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.74793, 8.994452] },
+      "properties": {
+        "nameEn": "Bulgariya Mazoriya",
+        "nameAm": "ቡልጋሪያ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357037"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.7375, 9.024714] },
+      "properties": {
+        "nameEn": "Ched Tera",
+        "nameAm": "ጭድ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357067"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.73822, 9.036969] },
+      "properties": {
+        "nameEn": "Chew Berenda",
+        "nameAm": "ጨው በረንዳ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357155"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.729965, 9.016537] },
+      "properties": {
+        "nameEn": "Coca",
+        "nameAm": "ኮካ ኮላ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357047"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.734347, 9.0138] },
+      "properties": {
+        "nameEn": "Darmar",
+        "nameAm": "ዳርማር",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357051"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.747354, 9.043488] },
+      "properties": {
+        "nameEn": "Datsun Sefer",
+        "nameAm": "ዳትሰን ሰፈር",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357179"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.751834, 9.034085] },
+      "properties": {
+        "nameEn": "Doro Manekiya",
+        "nameAm": "ዶሮ ማነቂያ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357158"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.736189, 9.027206] },
+      "properties": {
+        "nameEn": "Doro Tera",
+        "nameAm": "ዶሮ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357059"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.738233, 9.031301] },
+      "properties": {
+        "nameEn": "Dubai Tera",
+        "nameAm": "ዱባይ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357144"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.776378, 9.017503] },
+      "properties": {
+        "nameEn": "Enderase",
+        "nameAm": "እንደራሴ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357197"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.760183, 9.028942] },
+      "properties": {
+        "nameEn": "Eri Bekentu",
+        "nameAm": "እሪ በከንቱ አካባቢ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357198"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.740605, 9.030994] },
+      "properties": {
+        "nameEn": "Ferash Tera",
+        "nameAm": "ፍራሽ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357142"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.750282, 9.038943] },
+      "properties": {
+        "nameEn": "Gedam Seffer",
+        "nameAm": "ገዳም ሰፈር",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357176"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.7384, 9.017362] },
+      "properties": {
+        "nameEn": "Geja Seffer",
+        "nameAm": "ጌጃ ሰፈር",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357073"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.809485, 8.995379] },
+      "properties": {
+        "nameEn": "Gerji",
+        "nameAm": "ገርጂ አካባቢ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/627616279"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.78333, 9] },
+      "properties": {
+        "nameEn": "Ghiliffalegn Stream",
+        "nameAm": "ግሂሊፍፋለግን ምንጭ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/1150897640"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.752381, 9.035967] },
+      "properties": {
+        "nameEn": "Giorgis",
+        "nameAm": "ጊዮርጊስ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357174"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.739912, 9.034935] },
+      "properties": {
+        "nameEn": "Gojjam Berenda",
+        "nameAm": "ጎጃም በረንዳ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357147"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.747813, 9.025922] },
+      "properties": {
+        "nameEn": "Golla Mikael",
+        "nameAm": "ጎላ ሚካኤል አካባቢ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357103"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.746286, 9.016605] },
+      "properties": {
+        "nameEn": "Goma Kuteba",
+        "nameAm": "ጎማ ቁጠባ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357084"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.740457, 9.02768] },
+      "properties": {
+        "nameEn": "Goma Tera",
+        "nameAm": "ጎማ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357091"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.81995, 9.019077] },
+      "properties": {
+        "nameEn": "Gurd Sholla 1",
+        "nameAm": "ጉርድ ሾላ 1",
+        "type": "Landmark",
+        "source": "OpenStreetMap node/3752876612"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.743541, 9.03403] },
+      "properties": {
+        "nameEn": "Habete Giorgis",
+        "nameAm": "ሃብተጊዮርጊስ ድልድይ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357150"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.739169, 9.027924] },
+      "properties": {
+        "nameEn": "Hadere Sefer",
+        "nameAm": "ሃደሬ ሰፈር",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357097"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.78932, 9.016236] },
+      "properties": {
+        "nameEn": "Hayahulet 1",
+        "nameAm": "ሃያ ሁለት 1",
+        "type": "Landmark",
+        "source": "OpenStreetMap node/3752876616"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.734958, 9.019079] },
+      "properties": {
+        "nameEn": "Jos Hanssen",
+        "nameAm": "ጆስ ሃንሰን",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357048"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.771222, 9.015928] },
+      "properties": {
+        "nameEn": "Kazanchis",
+        "nameAm": "ካዛንቺስ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/775683843"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.778604, 9.0349] },
+      "properties": {
+        "nameEn": "Kebena",
+        "nameAm": "ቀበና",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/4938997251"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.750242, 8.98478] },
+      "properties": {
+        "nameEn": "Kera",
+        "nameAm": "ቄራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357008"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.719939, 9.011528] },
+      "properties": {
+        "nameEn": "Ketena Hulet",
+        "nameAm": "ቀጠና ሁለት",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357045"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.756413, 9.002331] },
+      "properties": {
+        "nameEn": "Kirkos",
+        "nameAm": "ቂርቆስ ክፍለ ከተማ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/281214854"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.737123, 9.026047] },
+      "properties": {
+        "nameEn": "Korech Tera",
+        "nameAm": "ኮርቻ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357054"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.759758, 8.989616] },
+      "properties": {
+        "nameEn": "Lancha",
+        "nameAm": "ላንቻ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357036"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.753104, 9.011645] },
+      "properties": {
+        "nameEn": "Legahar",
+        "nameAm": "ለገሐር አካባቢ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357074"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.753747, 9.011848] },
+      "properties": {
+        "nameEn": "Leghar",
+        "nameAm": "ለገሀር",
+        "type": "Landmark",
+        "source": "OpenStreetMap node/3752876622"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.795862, 9.017906] },
+      "properties": {
+        "nameEn": "Lem Hotel",
+        "nameAm": "ለም ሆቴል",
+        "type": "Landmark",
+        "source": "OpenStreetMap node/3752876615"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.730401, 9.019503] },
+      "properties": {
+        "nameEn": "Lideta",
+        "nameAm": "ልደታ ክፍለ ከተማ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/281214578"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.828366, 9.020857] },
+      "properties": {
+        "nameEn": "Management Institute",
+        "nameAm": "ሥራ አመራር ኢንስቲዩት",
+        "type": "Landmark",
+        "source": "OpenStreetMap node/3752876611"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.733979, 8.996951] },
+      "properties": {
+        "nameEn": "Mechare Meda",
+        "nameAm": "መቻሬ ሜዳ አካባቢ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357032"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.801673, 9.019615] },
+      "properties": {
+        "nameEn": "Megenagna",
+        "nameAm": "መገናኛ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357199"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.767704, 9.02029] },
+      "properties": {
+        "nameEn": "Menahereya Kazanchis",
+        "nameAm": "መናሃሪያ ካዛንቺስ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/775683856"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.758811, 9.051405] },
+      "properties": {
+        "nameEn": "Mennen",
+        "nameAm": "መነን",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/775683826"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.740561, 9.031731] },
+      "properties": {
+        "nameEn": "Mentaf Tera",
+        "nameAm": "ምንጣፍ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357140"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.758938, 9.007097] },
+      "properties": {
+        "nameEn": "Meshuwalekiya",
+        "nameAm": "መሿለኪያ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357041"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.764264, 8.988012] },
+      "properties": {
+        "nameEn": "Meskel Flower",
+        "nameAm": "መስቀል ፍላወር",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357184"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.736804, 9.027764] },
+      "properties": {
+        "nameEn": "Mesob Tera",
+        "nameAm": "መሶብ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357058"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.744549, 9.010388] },
+      "properties": {
+        "nameEn": "Mexico",
+        "nameAm": "ሜክሲኮ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357080"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.748526, 9.015067] },
+      "properties": {
+        "nameEn": "Microlink Project",
+        "nameAm": "አገናኝደቂቅ ፕሮጀክት",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/4534864796"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.738765, 9.031748] },
+      "properties": {
+        "nameEn": "Military Tera",
+        "nameAm": "ሚሊተሪ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357146"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.736951, 9.02576] },
+      "properties": {
+        "nameEn": "Minalesh Tera",
+        "nameAm": "ምናለሽ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357056"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.718764, 9.001637] },
+      "properties": {
+        "nameEn": "Mobil",
+        "nameAm": "ሞቢል",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357035"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.735525, 9.022731] },
+      "properties": {
+        "nameEn": "Molla Maru",
+        "nameAm": "ሞላ ማሩ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357065"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.768119, 9.003915] },
+      "properties": {
+        "nameEn": "Olympia",
+        "nameAm": "ኦሎምፒያ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357193"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.731868, 9.046365] },
+      "properties": {
+        "nameEn": "Paster",
+        "nameAm": "ፓስተር",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357133"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.754754, 9.033698] },
+      "properties": {
+        "nameEn": "Piassa (piazza)",
+        "nameAm": "ፒያሳ አካባቢ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357165"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.753096, 9.021564] },
+      "properties": {
+        "nameEn": "Posta Bet",
+        "nameAm": "ፖስታ ቤት",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357095"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.756345, 9.03967] },
+      "properties": {
+        "nameEn": "Ras Mekonnen Deldey",
+        "nameAm": "ራስ መኮንን ድልድይ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357169"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.760431, 9.002765] },
+      "properties": {
+        "nameEn": "Riche",
+        "nameAm": "ሪቼ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357042"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.737711, 8.995413] },
+      "properties": {
+        "nameEn": "Sarbet",
+        "nameAm": "ሳር ቤት",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357028"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.734973, 9.03203] },
+      "properties": {
+        "nameEn": "Satin Tera",
+        "nameAm": "ሳጥን ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357120"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.748078, 9.038689] },
+      "properties": {
+        "nameEn": "Sebara Babur",
+        "nameAm": "ሰባራ ባቡር",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357154"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.732936, 9.029173] },
+      "properties": {
+        "nameEn": "Sebategna",
+        "nameAm": "ሰባተኛ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357061"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.735494, 9.031417] },
+      "properties": {
+        "nameEn": "Sehan Tera",
+        "nameAm": "ሰሃን ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357123"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.746959, 9.01491] },
+      "properties": {
+        "nameEn": "Sengatera",
+        "nameAm": "ሰንጋ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357082"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.756097, 9.033596] },
+      "properties": {
+        "nameEn": "Serategna Sefer",
+        "nameAm": "ሰራተኛ ሰፈር",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357159"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.739305, 9.031123] },
+      "properties": {
+        "nameEn": "Shanta Tera",
+        "nameAm": "ሻንጣ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357143"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.737921, 9.025751] },
+      "properties": {
+        "nameEn": "Shekela Tera",
+        "nameAm": "ሸክላ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357090"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.736632, 9.028371] },
+      "properties": {
+        "nameEn": "Shema Tera",
+        "nameAm": "ሸማ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357060"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.735902, 9.030766] },
+      "properties": {
+        "nameEn": "Shera Tera",
+        "nameAm": "ሸራ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357111"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.746351, 9.048256] },
+      "properties": {
+        "nameEn": "Shola",
+        "nameAm": "ሾላ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357182"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.760676, 9.047562] },
+      "properties": {
+        "nameEn": "Sidist Kilo",
+        "nameAm": "ስድስት ኪሎ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap relation/16244975"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.745712, 9.030707] },
+      "properties": {
+        "nameEn": "Somale Tera",
+        "nameAm": "ሶማሌ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357101"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.735969, 9.011366] },
+      "properties": {
+        "nameEn": "St. Lideta",
+        "nameAm": "ቅድስት ልደታ",
+        "type": "Landmark",
+        "source": "OpenStreetMap node/3752876825"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.774712, 9.010982] },
+      "properties": {
+        "nameEn": "St. Urael",
+        "nameAm": "ቅዱስ ኡራኤል",
+        "type": "Landmark",
+        "source": "OpenStreetMap node/3752876618"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.747472, 9.036284] },
+      "properties": {
+        "nameEn": "Taliyan Sefer",
+        "nameAm": "ጣሊያን ሰፈር",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357153"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.742573, 9.010527] },
+      "properties": {
+        "nameEn": "Tegbared",
+        "nameAm": "ተግባረዕድ",
+        "type": "Landmark",
+        "source": "OpenStreetMap node/3752876624"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.743412, 9.028537] },
+      "properties": {
+        "nameEn": "Tekelehaymanot",
+        "nameAm": "ተክለሃይማኖት",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357107"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.75979, 8.995219] },
+      "properties": {
+        "nameEn": "Temenja Yazh",
+        "nameAm": "ጠመንጃያዥ",
+        "type": "Landmark",
+        "source": "OpenStreetMap node/3752876830"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.722912, 9.011365] },
+      "properties": {
+        "nameEn": "Tor Hailoch",
+        "nameAm": "ጦር ኃይሎች",
+        "type": "Landmark",
+        "source": "OpenStreetMap node/3752876827"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.724103, 9.011485] },
+      "properties": {
+        "nameEn": "Tor Hiylloch",
+        "nameAm": "ጦር ሃይሎች",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357052"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.775012, 9.010937] },
+      "properties": {
+        "nameEn": "Urael",
+        "nameAm": "ኡራኤል",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/704330178"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.737325, 8.988582] },
+      "properties": {
+        "nameEn": "Vatican",
+        "nameAm": "ቫቲካን",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357027"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.754004, 9.041034] },
+      "properties": {
+        "nameEn": "Webe Berha",
+        "nameAm": "ውቤ በረሃ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357167"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.774558, 8.993469] },
+      "properties": {
+        "nameEn": "Wello Sefer",
+        "nameAm": "ወሎ ሰፈር አካባቢ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357191"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.737013, 9.032232] },
+      "properties": {
+        "nameEn": "Worik Tera",
+        "nameAm": "ወርቅ ተራ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357116"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.798849, 9.024348] },
+      "properties": {
+        "nameEn": "Yeka",
+        "nameAm": "የካ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/627616288"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.745688, 9.042864] },
+      "properties": {
+        "nameEn": "Yohannes",
+        "nameAm": "ዮሃንስ",
+        "type": "Neighbourhood",
+        "source": "OpenStreetMap node/622357178"
+      }
+    }
+  ]
+}
