@@ -57,6 +57,14 @@ export function createTerminalInputSchema({ getToday = todayInAddisAbaba } = {})
       if (terminal.status === TerminalStatus.Closed && !terminal.closedDate) {
         ctx.addIssue({ code: 'custom', path: ['closedDate'], message: 'validation.required' });
       }
+      // FR27 / BR-15: open data stays Draft until a field visit. Say so instead of quietly saving a
+      // Draft: publishing means recording the visit (source Field visit or Approved report).
+      if (
+        terminal.verificationSource === VerificationSource.OpenDataImport &&
+        terminal.status !== TerminalStatus.Draft
+      ) {
+        ctx.addIssue({ code: 'custom', path: ['status'], message: 'validation.openDataIsDraft' });
+      }
       const ids = terminal.servedDestinations.map((entry) => entry.destinationId);
       ids.forEach((id, index) => {
         if (ids.indexOf(id) !== index) {
@@ -70,11 +78,6 @@ export function createTerminalInputSchema({ getToday = todayInAddisAbaba } = {})
     })
     .transform((terminal) => ({
       ...terminal,
-      // FR27 / BR-15: open-data records stay Draft until a field verification is recorded.
-      status:
-        terminal.verificationSource === VerificationSource.OpenDataImport
-          ? TerminalStatus.Draft
-          : terminal.status,
       // closedDate only makes sense for a Closed terminal.
       closedDate: terminal.status === TerminalStatus.Closed ? terminal.closedDate : null,
       verificationReference:

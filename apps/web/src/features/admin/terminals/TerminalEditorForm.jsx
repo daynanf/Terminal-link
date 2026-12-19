@@ -159,11 +159,7 @@ function EditorForm({ getToday }) {
   async function handleSubmit(event) {
     event.preventDefault();
     setNotice(null);
-    const checked = validateForm(values, {
-      photoFile,
-      existingPhotoCount: photos.length,
-      getToday,
-    });
+    const checked = validateForm(values, { photoFile, getToday });
     const photoDateError =
       photoFile && !isIsoDate(takenDate)
         ? { field: 'takenDate', messageKey: 'validation.invalidDate' }
