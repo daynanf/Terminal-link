@@ -149,6 +149,109 @@ textarea {
   background: #fdf3e1;
 }
 
+/* ---- Map (T-2.2) ---- */
+.map {
+  position: relative;
+  height: 45vh;
+  min-height: 260px;
+  background: var(--color-surface);
+}
+
+.map__canvas {
+  height: 100%;
+  width: 100%;
+}
+
+.map--unavailable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+.marker {
+  background: none;
+  border: none;
+}
+
+.marker__pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+  color: #fff;
+  font-weight: 700;
+}
+
+.marker--active .marker__pin {
+  background: var(--color-primary);
+}
+
+.marker--outdated .marker__pin {
+  background: var(--color-warning);
+}
+
+.marker--closed .marker__pin {
+  background: var(--color-danger);
+}
+
+.position-marker {
+  fill: #1a73e8;
+  fill-opacity: 0.9;
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+/* ---- Terminal list (T-2.2) ---- */
+.terminal-list {
+  padding: var(--space-2) var(--space-3);
+}
+
+.terminal-list__heading {
+  margin: var(--space-2) 0;
+  font-size: 1.125rem;
+}
+
+.terminal-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.terminal-list__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-2);
+  border: none;
+  border-bottom: 1px solid #e1e5ee;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.terminal-list__item:hover {
+  background: var(--color-surface);
+}
+
+.terminal-list__name {
+  flex: 1 1 60%;
+  font-weight: 700;
+}
+
+.terminal-list__distance {
+  color: var(--color-muted);
+}
+
 /* Temporary scaffold marker; delete together with components/Placeholder.jsx. */
 .placeholder {
   margin: var(--space-3);
