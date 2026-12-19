@@ -4,11 +4,14 @@
  *
  * - Every record is validated with the SAME shared rules as the admin editor; if ANY record is invalid,
  *   nothing is written and every problem is reported with its file and position.
- * - Open-data points (verificationSource OpenDataImport) are stored as Draft (FR27, BR-15).
+ * - Open-data points (verificationSource OpenDataImport) are stored as Draft whatever status the file
+ *   gives (FR27, BR-15); the editor, by contrast, refuses to publish them without a field visit.
  * - Rows are matched by English name, so the import can be run again safely.
  * - Everything is written in one transaction (all or nothing).
  */
 import {
+  TerminalStatus,
+  VerificationSource,
   validateDestinationInput,
   validatePlaceInput,
   validateTerminalInput,
@@ -82,8 +85,10 @@ export function planImport(data) {
       }
       return { ...entry, destinationId: destinationId ?? 1 };
     });
+    const openData = properties.verificationSource === VerificationSource.OpenDataImport;
     const result = validateTerminalInput({
       ...properties,
+      ...(openData ? { status: TerminalStatus.Draft, closedDate: null } : {}),
       ...pointOf(feature),
       hubId: hubId ?? 1,
       servedDestinations: served,

@@ -176,7 +176,8 @@
     "alreadyExists": "{{field}}: already exists",
     "photoType": "{{field}} must be a JPEG or PNG image",
     "photoTooLarge": "{{field}} is larger than 5 MB",
-    "photoRequired": "Add a site photo for an open terminal"
+    "photoRequired": "Add a site photo for an open terminal",
+    "openDataIsDraft": "Open data stays Draft. After the field visit, set the source to Field visit to publish it."
   },
   "notFound": {
     "title": "Page not found",

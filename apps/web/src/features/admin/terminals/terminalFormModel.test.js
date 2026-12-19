@@ -74,11 +74,16 @@ describe('terminal form model (T-1.3)', () => {
     expect(validateForm(active, { getToday, photoFile: jpeg() }).success).toBe(true);
   });
 
-  it('does not ask for a photo for open-data records, which are saved as Draft (FR27)', () => {
+  it('explains that open data must be field-verified before it is published (FR27)', () => {
     const imported = validValues({ status: 'Active', verificationSource: 'OpenDataImport' });
-    const result = validateForm(imported, { getToday });
-    expect(result.success).toBe(true);
-    expect(result.data.status).toBe('Draft');
+    // Both steps of publishing are named at once: record the visit, add the site photo.
+    expect(validateForm(imported, { getToday }).errors).toEqual([
+      { field: 'status', messageKey: 'validation.openDataIsDraft' },
+      { field: 'photo', messageKey: 'validation.photoRequired' },
+    ]);
+
+    const draft = validValues({ status: 'Draft', verificationSource: 'OpenDataImport' });
+    expect(validateForm(draft, { getToday }).success).toBe(true);
   });
 
   it('reports the shared validation errors for each field', () => {

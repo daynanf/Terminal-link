@@ -176,7 +176,8 @@
     "alreadyExists": "{{field}}፦ አስቀድሞ አለ",
     "photoType": "{{field}} JPEG ወይም PNG ምስል መሆን አለበት",
     "photoTooLarge": "{{field}} ከ5 ሜባ ይበልጣል",
-    "photoRequired": "ለክፍት ተርሚናል የቦታ ፎቶ ይጨምሩ"
+    "photoRequired": "ለክፍት ተርሚናል የቦታ ፎቶ ይጨምሩ",
+    "openDataIsDraft": "ከክፍት መረጃ የገባ መዝገብ ረቂቅ ሆኖ ይቆያል። በመስክ ከተረጋገጠ በኋላ ለማተም ምንጩን «የመስክ ጉብኝት» ያድርጉት።"
   },
   "notFound": {
     "title": "ገጹ አልተገኘም",

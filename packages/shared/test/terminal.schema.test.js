@@ -165,12 +165,28 @@ describe('validateTerminalInput (US-01, T-1.7)', () => {
     expect(active.data.closedDate).toBeNull();
   });
 
-  it('forces Draft for open-data imports (FR27, BR-15)', () => {
-    const result = validateTerminalInput(
-      terminal({ verificationSource: VerificationSource.OpenDataImport }),
+  it('keeps open data Draft and says so when asked to publish it (FR27, BR-15)', () => {
+    for (const status of [TerminalStatus.Active, TerminalStatus.Closed]) {
+      const result = validateTerminalInput(
+        terminal({
+          verificationSource: VerificationSource.OpenDataImport,
+          status,
+          closedDate: '2026-11-30',
+        }),
+        options,
+      );
+      expect(result.success).toBe(false);
+      expect(result.errors).toContainEqual({
+        field: 'status',
+        messageKey: 'validation.openDataIsDraft',
+      });
+    }
+
+    const draft = validateTerminalInput(
+      terminal({ verificationSource: VerificationSource.OpenDataImport, status: 'Draft' }),
       options,
     );
-    expect(result.data.status).toBe(TerminalStatus.Draft);
+    expect(draft.data.status).toBe(TerminalStatus.Draft);
   });
 
   it('rejects unknown enum values', () => {

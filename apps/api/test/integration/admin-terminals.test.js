@@ -92,12 +92,28 @@ describe('admin terminal API (US-01, T-1.2)', () => {
     ]);
   });
 
-  it('stores an open-data record as Draft (FR27, US-01 AC3)', async () => {
-    const response = await agent
+  it('keeps an open-data record Draft until a field visit is recorded (FR27, US-01 AC3)', async () => {
+    const refused = await agent
       .post('/api/v1/admin/terminals')
       .send(input({ verificationSource: 'OpenDataImport', status: 'Active' }));
-    expect(response.status).toBe(201);
-    expect(response.body.status).toBe('Draft');
+    expect(refused.status).toBe(422);
+    expect(refused.body.error.fields).toContainEqual({
+      field: 'status',
+      messageKey: 'validation.openDataIsDraft',
+    });
+
+    const draft = await agent
+      .post('/api/v1/admin/terminals')
+      .send(input({ verificationSource: 'OpenDataImport', status: 'Draft' }));
+    expect(draft.status).toBe(201);
+    expect(draft.body.status).toBe('Draft');
+
+    // Publishing = recording the field visit.
+    const published = await agent
+      .put(`/api/v1/admin/terminals/${draft.body.id}`)
+      .send(input({ verificationSource: 'FieldVisit', status: 'Active' }));
+    expect(published.status).toBe(200);
+    expect(published.body).toMatchObject({ status: 'Active', verificationSource: 'FieldVisit' });
   });
 
   it('updates a terminal and closes it instead of deleting it (NFR-1.8)', async () => {
