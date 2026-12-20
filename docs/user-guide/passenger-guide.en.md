@@ -49,7 +49,8 @@ The card shows:
 - the terminal's name in Amharic and English, and its hub area;
 - where exactly it is, in words;
 - the destinations served, with boarding notes such as the row or the side of the road;
-- the latest photo and the date it was taken;
+- photos of the site, newest first, each with the date it was taken (swipe or use Previous and
+  Next to see older ones);
 - when the team last verified it, and how (field visit or approved report);
 - "Closed since …" or "May be outdated" when that applies;
 - the distance from you, when your location is on.

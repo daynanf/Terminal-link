@@ -39,7 +39,7 @@ function detail(overrides = {}) {
         boardingNoteAm: null,
       },
     ],
-    latestPhoto: { url: '/api/v1/photos/7', takenDate: '2026-07-30' },
+    photos: [{ url: '/api/v1/photos/7', takenDate: '2026-07-30' }],
     ...overrides,
   };
 }
@@ -76,6 +76,8 @@ describe('TerminalDetailCard (T-3.3, US-03)', () => {
       'Photo of DEV Piassa South, taken 30 Jul 2026',
     );
     expect(within(dialog).getByText('Photo taken 30 Jul 2026')).toBeInTheDocument();
+    // One photo: nothing to swipe through.
+    expect(within(dialog).queryByRole('button', { name: /Next/ })).not.toBeInTheDocument();
     expect(
       within(dialog).getByText('Last verified 1 Aug 2026 · Source: Field visit'),
     ).toBeInTheDocument();
@@ -140,8 +142,42 @@ describe('TerminalDetailCard (T-3.3, US-03)', () => {
   });
 
   it('says when there is no photo yet', async () => {
-    renderCard({ data: detail({ latestPhoto: null }) });
+    renderCard({ data: detail({ photos: [] }) });
     expect(await screen.findByText('No photo yet')).toBeInTheDocument();
+  });
+
+  it('lets the passenger step through several photos, newest first (FR9)', async () => {
+    renderCard({
+      data: detail({
+        photos: [
+          { url: '/api/v1/photos/9', takenDate: '2026-11-30' },
+          { url: '/api/v1/photos/8', takenDate: '2026-10-15' },
+          { url: '/api/v1/photos/7', takenDate: '2026-07-30' },
+        ],
+      }),
+    });
+
+    const gallery = await screen.findByRole('group', { name: 'Photos of DEV Piassa South' });
+    expect(
+      within(gallery)
+        .getAllByRole('img')
+        .map((img) => img.getAttribute('src')),
+    ).toEqual(['/api/v1/photos/9', '/api/v1/photos/8', '/api/v1/photos/7']);
+    const previous = within(gallery).getByRole('button', { name: '‹ Previous' });
+    const next = within(gallery).getByRole('button', { name: 'Next ›' });
+    expect(within(gallery).getByText('Photo 1 of 3')).toBeInTheDocument();
+    expect(previous).toBeDisabled();
+
+    await userEvent.click(next);
+    expect(within(gallery).getByText('Photo 2 of 3')).toBeInTheDocument();
+    expect(previous).toBeEnabled();
+
+    await userEvent.click(next);
+    expect(within(gallery).getByText('Photo 3 of 3')).toBeInTheDocument();
+    expect(next).toBeDisabled();
+
+    await userEvent.click(previous);
+    expect(within(gallery).getByText('Photo 2 of 3')).toBeInTheDocument();
   });
 
   it('closes with the close button and with Escape, and focuses its title on open', async () => {

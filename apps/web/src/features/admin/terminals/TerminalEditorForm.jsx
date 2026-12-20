@@ -24,6 +24,7 @@ import { localized } from '../../../lib/localized.js';
 import { useFormatters } from '../../../lib/useFormatters.js';
 import {
   createTerminal,
+  deletePhoto,
   getTerminal,
   listDestinations,
   listHubs,
@@ -64,22 +65,68 @@ function TextField({ formId, name, value, errors, onChange, type = 'text', lang,
   );
 }
 
-function ExistingPhotos({ photos, name }) {
+/**
+ * The terminal's photos, newest first, each with a Delete button for a wrong photo (asks first).
+ * Passengers see every photo of an Active or Closed terminal on its detail card.
+ */
+function ExistingPhotos({ terminalId, photos, name, onDeleted }) {
   const { t } = useTranslation();
   const format = useFormatters();
-  if (photos.length === 0) return <p>{t('admin.editor.noPhotos')}</p>;
+  const [deletingId, setDeletingId] = useState(null);
+  const [status, setStatus] = useState(null);
+
+  async function handleDelete(photo, date) {
+    if (!window.confirm(t('admin.editor.deletePhotoConfirm', { date }))) return;
+    setDeletingId(photo.id);
+    setStatus(null);
+    try {
+      await deletePhoto(terminalId, photo.id);
+      onDeleted(photo.id);
+      setStatus('deleted');
+    } catch {
+      setStatus('failed');
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
   return (
-    <ul className="photo-grid" aria-label={t('admin.editor.existingPhotos')}>
-      {photos.map((photo) => {
-        const date = format.date(photo.takenDate);
-        return (
-          <li key={photo.id}>
-            <img src={photo.url} alt={t('terminal.photoAlt', { name, date })} loading="lazy" />
-            <span>{date}</span>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      {status === 'deleted' ? (
+        <p className="form__success" role="status">
+          {t('admin.editor.photoDeleted')}
+        </p>
+      ) : null}
+      {status === 'failed' ? (
+        <p className="form__error" role="alert">
+          {t('admin.editor.deletePhotoFailed')}
+        </p>
+      ) : null}
+      {photos.length === 0 ? (
+        <p>{t('admin.editor.noPhotos')}</p>
+      ) : (
+        <ul className="photo-grid" aria-label={t('admin.editor.existingPhotos')}>
+          {photos.map((photo) => {
+            const date = format.date(photo.takenDate);
+            return (
+              <li key={photo.id}>
+                <img src={photo.url} alt={t('terminal.photoAlt', { name, date })} loading="lazy" />
+                <span>{date}</span>
+                <button
+                  type="button"
+                  className="button"
+                  onClick={() => handleDelete(photo, date)}
+                  disabled={deletingId !== null}
+                  aria-label={`${t('admin.editor.deletePhoto')}: ${date}`}
+                >
+                  {t('admin.editor.deletePhoto')}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </>
   );
 }
 
@@ -308,7 +355,16 @@ function EditorForm({ getToday }) {
 
         <fieldset className="form__section">
           <legend>{t('admin.editor.sections.photo')}</legend>
-          {editing ? <ExistingPhotos photos={photos} name={values.nameEn} /> : null}
+          {editing ? (
+            <ExistingPhotos
+              terminalId={terminalId}
+              photos={photos}
+              name={values.nameEn}
+              onDeleted={(photoId) =>
+                setPhotos((current) => current.filter((photo) => photo.id !== photoId))
+              }
+            />
+          ) : null}
           <p className="field__help">{t('admin.editor.photoReminder')}</p>
           <div className="field">
             <label htmlFor={`${formId}-photo`}>{t('admin.editor.photoHelp')}</label>

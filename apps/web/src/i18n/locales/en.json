@@ -79,7 +79,11 @@
     "details": "Terminal details",
     "notFound": "This terminal is no longer available.",
     "photoTaken": "Photo taken {{date}}",
-    "loadFailed": "Could not load this terminal."
+    "loadFailed": "Could not load this terminal.",
+    "photos": "Photos of {{name}}",
+    "photoCount": "Photo {{current}} of {{total}}",
+    "previousPhoto": "‹ Previous",
+    "nextPhoto": "Next ›"
   },
   "units": {
     "m": "{{value}} m",
@@ -132,7 +136,11 @@
       "pinOutside": "That point is outside Addis Ababa. Pick a point inside the city.",
       "backToList": "Back to terminals",
       "noPhotos": "No photos yet.",
-      "loadFailed": "Could not load the terminal."
+      "loadFailed": "Could not load the terminal.",
+      "deletePhoto": "Delete photo",
+      "deletePhotoConfirm": "Delete the photo taken {{date}}? This cannot be undone.",
+      "photoDeleted": "Photo deleted.",
+      "deletePhotoFailed": "Could not delete the photo. Try again."
     },
     "signedInAs": "Signed in as {{name}}",
     "sessionCheckFailed": "Could not check your session. Check the connection and try again."

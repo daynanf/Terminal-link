@@ -2,7 +2,7 @@
  * TerminalDetailCard (SRS Figure 3.6, boundary class), US-03 / FR9 / FR10.
  *
  * Shows: both names (Amharic AND English), hub, location description, destinations with boarding
- * notes, the latest photo with its date, the state in words (StatusLabel), last-verified date and
+ * notes, the site photos (newest first, swipeable) with their dates, the state in words (StatusLabel), last-verified date and
  * source, the distance when the position is known, and the "not an official AATB service" notice.
  * A Closed terminal also lists open alternatives (FR10).
  * "Take Me There" (US-07) and "Report a change" (US-09/10) come in later sprints.
@@ -18,6 +18,7 @@ import { localized } from '../../lib/localized.js';
 import { useFormatters } from '../../lib/useFormatters.js';
 import { TerminalList } from '../map/TerminalList.jsx';
 import { closedAlternatives } from './closedAlternatives.js';
+import { PhotoGallery } from './PhotoGallery.jsx';
 import { useTerminalDetail } from './useTerminalDetail.js';
 
 function VerificationLine({ detail }) {
@@ -31,25 +32,6 @@ function VerificationLine({ detail }) {
       {t('terminal.lastVerified', { date: format.date(detail.lastVerifiedDate) })} ·{' '}
       {t('terminal.source', { source })}
     </p>
-  );
-}
-
-function Photo({ detail }) {
-  const { t, i18n } = useTranslation();
-  const format = useFormatters();
-  if (!detail.latestPhoto) return <p className="detail__no-photo">{t('terminal.noPhoto')}</p>;
-
-  const date = format.date(detail.latestPhoto.takenDate);
-  return (
-    <figure className="detail__photo">
-      <img
-        src={detail.latestPhoto.url}
-        alt={t('terminal.photoAlt', { name: localized(detail, i18n.language), date })}
-        loading="lazy"
-        decoding="async"
-      />
-      <figcaption>{t('terminal.photoTaken', { date })}</figcaption>
-    </figure>
   );
 }
 
@@ -92,7 +74,7 @@ function Details({ detail, directory, position, onSelectTerminal }) {
       </p>
       {description ? <p>{description}</p> : null}
 
-      <Photo detail={detail} />
+      <PhotoGallery photos={detail.photos ?? []} name={localized(detail, language)} />
 
       <h3 className="detail__subheading">{t('terminal.destinations')}</h3>
       <ul className="detail__destinations">
