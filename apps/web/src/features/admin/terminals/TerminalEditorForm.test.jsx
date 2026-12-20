@@ -274,4 +274,71 @@ describe('TerminalEditorForm (T-1.3, US-01)', () => {
     await userEvent.selectOptions(screen.getByLabelText('Status'), 'Closed');
     expect(screen.getByLabelText('Closed since')).toBeInTheDocument();
   });
+
+  describe('photo delete (T-3.2)', () => {
+    const PHOTOS = [
+      { id: 8, url: '/api/v1/admin/photos/8', takenDate: '2026-11-30', width: 800, height: 600 },
+      { id: 7, url: '/api/v1/admin/photos/7', takenDate: '2026-11-01', width: 800, height: 600 },
+    ];
+    const withPhotos = (overrides = {}) =>
+      fakeApi({
+        'GET /api/v1/admin/terminals/42/photos': () => jsonResponse(PHOTOS),
+        'DELETE /api/v1/admin/terminals/42/photos/8': () => new Response(null, { status: 204 }),
+        ...overrides,
+      });
+
+    it('deletes a wrong photo after asking, and removes it from the list', async () => {
+      const api = withPhotos();
+      const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+      renderEditor('/admin/terminals/42/edit');
+
+      await userEvent.click(
+        await screen.findByRole('button', { name: 'Delete photo: 30 Nov 2026' }),
+      );
+
+      expect(confirm).toHaveBeenCalledWith(
+        'Delete the photo taken 30 Nov 2026? This cannot be undone.',
+      );
+      expect(await screen.findByText('Photo deleted.')).toBeInTheDocument();
+      expect(calls(api, 'DELETE', '/api/v1/admin/terminals/42/photos/8')).toHaveLength(1);
+      const grid = screen.getByRole('list', { name: 'Photos' });
+      expect(within(grid).getAllByRole('img')).toHaveLength(1);
+      expect(
+        within(grid).queryByRole('button', { name: 'Delete photo: 30 Nov 2026' }),
+      ).not.toBeInTheDocument();
+    });
+
+    it('keeps the photo when the admin cancels', async () => {
+      const api = withPhotos();
+      vi.spyOn(window, 'confirm').mockReturnValue(false);
+      renderEditor('/admin/terminals/42/edit');
+
+      await userEvent.click(
+        await screen.findByRole('button', { name: 'Delete photo: 30 Nov 2026' }),
+      );
+
+      expect(calls(api, 'DELETE', '/api/v1/admin/terminals/42/photos/8')).toHaveLength(0);
+      expect(within(screen.getByRole('list', { name: 'Photos' })).getAllByRole('img')).toHaveLength(
+        2,
+      );
+    });
+
+    it('says so when the delete fails, and keeps the photo', async () => {
+      withPhotos({
+        'DELETE /api/v1/admin/terminals/42/photos/8': () =>
+          jsonResponse({ error: { code: 'INTERNAL' } }, 500),
+      });
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
+      renderEditor('/admin/terminals/42/edit');
+
+      await userEvent.click(
+        await screen.findByRole('button', { name: 'Delete photo: 30 Nov 2026' }),
+      );
+
+      expect(await screen.findByRole('alert')).toHaveTextContent('Could not delete the photo');
+      expect(within(screen.getByRole('list', { name: 'Photos' })).getAllByRole('img')).toHaveLength(
+        2,
+      );
+    });
+  });
 });

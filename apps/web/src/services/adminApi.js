@@ -26,3 +26,5 @@ export const uploadPhoto = (terminalId, formData) =>
   apiRequest(`/admin/terminals/${terminalId}/photos`, { method: 'POST', body: formData });
 
 export const listPhotos = (terminalId) => apiRequest(`/admin/terminals/${terminalId}/photos`);
+export const deletePhoto = (terminalId, photoId) =>
+  apiRequest(`/admin/terminals/${terminalId}/photos/${photoId}`, { method: 'DELETE' });

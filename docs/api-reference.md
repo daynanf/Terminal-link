@@ -150,11 +150,15 @@ Owner: T-3.2. Data for the detail card (FR9). `404` for unknown ids **and for Dr
       "boardingNoteAm": "በሰሜን በኩል፣ ሁለተኛው መቆሚያ"
     }
   ],
-  "latestPhoto": { "url": "/api/v1/photos/31", "takenDate": "2026-11-12" }
+  "photos": [
+    { "url": "/api/v1/photos/31", "takenDate": "2026-11-12" },
+    { "url": "/api/v1/photos/18", "takenDate": "2026-09-03" }
+  ]
 }
 ```
 
-The example values are illustrative only. `latestPhoto` is `null` when the terminal has no photo.
+The example values are illustrative only. `photos` lists every site photo, newest first; it is `[]`
+when the terminal has none.
 
 ### `GET /api/v1/photos/:photoId`
 
@@ -235,11 +239,12 @@ Rules beyond the field formats:
 
 Owner: T-3.2.
 
-| Method | Path                                 | Body                            | Success                                      |
-| ------ | ------------------------------------ | ------------------------------- | -------------------------------------------- |
-| `POST` | `/api/v1/admin/terminals/:id/photos` | multipart: `photo`, `takenDate` | `201 { id, url, takenDate }`                 |
-| `GET`  | `/api/v1/admin/terminals/:id/photos` | none                            | `200 [photo]`, newest first                  |
-| `GET`  | `/api/v1/admin/photos/:photoId`      | none                            | the JPEG, `Cache-Control: private, no-store` |
+| Method   | Path                                          | Body                            | Success                                          |
+| -------- | --------------------------------------------- | ------------------------------- | ------------------------------------------------ |
+| `POST`   | `/api/v1/admin/terminals/:id/photos`          | multipart: `photo`, `takenDate` | `201 { id, url, takenDate }`                     |
+| `GET`    | `/api/v1/admin/terminals/:id/photos`          | none                            | `200 [photo]`, newest first                      |
+| `GET`    | `/api/v1/admin/photos/:photoId`               | none                            | the JPEG, `Cache-Control: private, no-store`     |
+| `DELETE` | `/api/v1/admin/terminals/:id/photos/:photoId` | none                            | `204`; `404` if the photo is not this terminal's |
 
 - `photo` is a JPEG or PNG of at most 5 MB (`validation.photoType`, `413` + `validation.photoTooLarge`).
   The server checks the real file content, not the file name.
@@ -248,6 +253,8 @@ Owner: T-3.2.
   all metadata (EXIF, GPS) before storing it (FR18, NFR-10.7).
 - `photo` rows in the list carry `{ id, url, takenDate, width, height }`; `url` is the admin route, so
   Draft photos can be seen in the editor.
+- `DELETE` removes the photo row and its stored file; it disappears from the detail card on the next
+  load (the detail response is cached for up to 5 minutes). There is no undo.
 
 ### Destinations and hubs
 

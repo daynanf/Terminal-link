@@ -25,6 +25,18 @@ export async function findById(photoId) {
   return rows[0] ?? null;
 }
 
+/**
+ * Deletes one photo of one terminal.
+ * @returns {Promise<string | null>} its storage key (to delete the file), or null if not found
+ */
+export async function removeFromTerminal(terminalId, photoId) {
+  const { rows } = await query(
+    `DELETE FROM site_photo WHERE id = $1 AND terminal_id = $2 RETURNING storage_key AS "storageKey"`,
+    [photoId, terminalId],
+  );
+  return rows[0]?.storageKey ?? null;
+}
+
 export async function findByTerminal(terminalId) {
   const { rows } = await query(
     `SELECT id, taken_date::text AS "takenDate", width, height

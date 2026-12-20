@@ -96,17 +96,20 @@ describe('terminals.repository (T-1.1)', () => {
     expect(list[0]).not.toHaveProperty('verificationReference');
   });
 
-  it('returns public detail with hub and the latest photo, and hides Draft terminals', async () => {
+  it('returns public detail with hub and every photo newest first, and hides Draft terminals', async () => {
     const hub = await createHub({ nameEn: 'DEV Piassa' });
     const d = await createDestination();
     const id = await createTerminal({ hubId: hub.id, destinationIds: [d.id] });
-    await createPhotoRow(id, '2026-10-01');
+    const older = await createPhotoRow(id, '2026-10-01');
     const latest = await createPhotoRow(id, '2026-11-15');
     const draft = await createTerminal({ hubId: hub.id, destinationIds: [d.id], status: 'Draft' });
 
     const detail = await terminals.findPublicDetailById(id);
     expect(detail.hub).toEqual({ id: hub.id, nameEn: 'DEV Piassa', nameAm: 'ዴቭ ማዕከል' });
-    expect(detail.latestPhoto).toEqual({ id: latest, takenDate: '2026-11-15' });
+    expect(detail.photos).toEqual([
+      { id: latest, takenDate: '2026-11-15' },
+      { id: older, takenDate: '2026-10-01' },
+    ]);
     expect(await terminals.findPublicDetailById(draft)).toBeNull();
   });
 });

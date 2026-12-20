@@ -79,7 +79,11 @@
     "details": "የተርሚናል ዝርዝር",
     "notFound": "ይህ ተርሚናል ከእንግዲህ አይገኝም።",
     "photoTaken": "ፎቶው የተነሳው {{date}}",
-    "loadFailed": "የዚህን ተርሚናል መረጃ መጫን አልተቻለም።"
+    "loadFailed": "የዚህን ተርሚናል መረጃ መጫን አልተቻለም።",
+    "photos": "የ{{name}} ፎቶዎች",
+    "photoCount": "ፎቶ {{current}} ከ{{total}}",
+    "previousPhoto": "‹ ቀዳሚ",
+    "nextPhoto": "ቀጣይ ›"
   },
   "units": {
     "m": "{{value}} ሜ",
@@ -132,7 +136,11 @@
       "pinOutside": "ያ ነጥብ ከአዲስ አበባ ውጭ ነው። በከተማው ውስጥ ያለ ነጥብ ይምረጡ።",
       "backToList": "ወደ ተርሚናሎች ዝርዝር ተመለስ",
       "noPhotos": "እስካሁን ፎቶ የለም።",
-      "loadFailed": "ተርሚናሉን መጫን አልተቻለም።"
+      "loadFailed": "ተርሚናሉን መጫን አልተቻለም።",
+      "deletePhoto": "ፎቶውን ሰርዝ",
+      "deletePhotoConfirm": "{{date}} የተነሳውን ፎቶ ልሰርዝ? ይህ ሊመለስ አይችልም።",
+      "photoDeleted": "ፎቶው ተሰርዟል።",
+      "deletePhotoFailed": "ፎቶውን መሰረዝ አልተቻለም። እንደገና ይሞክሩ።"
     },
     "signedInAs": "የገቡት በ{{name}} ስም ነው",
     "sessionCheckFailed": "የመግቢያ ሁኔታዎን ማረጋገጥ አልተቻለም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ።"

@@ -81,7 +81,7 @@ describe('MapPage (T-2.2, US-02)', () => {
           verificationSource: 'FieldVisit',
           verificationReference: null,
           servedDestinations: [],
-          latestPhoto: null,
+          photos: [],
         }),
       ),
     );

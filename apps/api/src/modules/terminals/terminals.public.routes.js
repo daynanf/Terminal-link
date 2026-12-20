@@ -19,13 +19,12 @@ terminalsPublicRouter.get('/:terminalId', rejectLocationParams, async (req, res)
   const terminal = await terminals.findPublicDetailById(parseId(req.params.terminalId, 'Terminal'));
   if (!terminal) throw notFound('Terminal');
 
-  const { latestPhoto, ...rest } = terminal;
+  const { photos, ...rest } = terminal;
   res.set('Cache-Control', `public, max-age=${DIRECTORY_CACHE_SECONDS}`);
   res.json({
     ...rest,
     freshness: deriveFreshness(terminal, todayInAddisAbaba(), config.settings.freshnessDays),
-    latestPhoto: latestPhoto
-      ? { url: photoUrl(latestPhoto.id), takenDate: latestPhoto.takenDate }
-      : null,
+    // Newest first: the detail card opens on the latest photo and can swipe to older ones.
+    photos: photos.map((photo) => ({ url: photoUrl(photo.id), takenDate: photo.takenDate })),
   });
 });

@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
@@ -45,13 +45,14 @@ const jpeg = (width = 2000, height = 1500) =>
     .toBuffer();
 
 describe('GET /api/v1/terminals/:id (US-03, T-3.2)', () => {
-  it('returns names, hub, destinations with boarding notes, latest photo, dates and source', async () => {
+  it('returns names, hub, destinations with boarding notes, photos, dates and source', async () => {
     const id = await createTerminal({
       hubId: hub.id,
       destinationIds: [destination.id],
       nameEn: 'DEV Giorgis',
       locationDescriptionEn: 'DEV behind the church',
     });
+    const older = await createPhotoRow(id, '2026-10-01');
     const photoId = await createPhotoRow(id, '2026-11-15');
 
     const response = await request(app).get(`/api/v1/terminals/${id}`);
@@ -74,12 +75,16 @@ describe('GET /api/v1/terminals/:id (US-03, T-3.2)', () => {
           boardingNoteAm: 'ዴቭ መቆሚያ 1',
         },
       ],
-      latestPhoto: { url: `/api/v1/photos/${photoId}`, takenDate: '2026-11-15' },
+      // Newest first: the card opens on the latest photo.
+      photos: [
+        { url: `/api/v1/photos/${photoId}`, takenDate: '2026-11-15' },
+        { url: `/api/v1/photos/${older}`, takenDate: '2026-10-01' },
+      ],
     });
     expect(['Verified', 'MayBeOutdated']).toContain(response.body.freshness);
   });
 
-  it('returns closedDate for a Closed terminal and a null photo when there is none', async () => {
+  it('returns closedDate for a Closed terminal and no photos when there are none', async () => {
     const id = await createTerminal({
       hubId: hub.id,
       destinationIds: [destination.id],
@@ -87,7 +92,7 @@ describe('GET /api/v1/terminals/:id (US-03, T-3.2)', () => {
       closedDate: '2026-12-01',
     });
     const { body } = await request(app).get(`/api/v1/terminals/${id}`);
-    expect(body).toMatchObject({ status: 'Closed', closedDate: '2026-12-01', latestPhoto: null });
+    expect(body).toMatchObject({ status: 'Closed', closedDate: '2026-12-01', photos: [] });
   });
 
   it('returns 404 for Draft, unknown and malformed ids', async () => {
@@ -141,7 +146,7 @@ describe('photo upload and delivery (T-3.2)', () => {
     expect(Math.max(meta.width, meta.height)).toBe(1600);
 
     const detail = await request(app).get(`/api/v1/terminals/${id}`);
-    expect(detail.body.latestPhoto.url).toBe(uploaded.body.url);
+    expect(detail.body.photos.map((photo) => photo.url)).toEqual([uploaded.body.url]);
 
     const list = await agent.get(`/api/v1/admin/terminals/${id}/photos`);
     expect(list.body).toEqual([
@@ -207,5 +212,57 @@ describe('photo upload and delivery (T-3.2)', () => {
       .field('takenDate', '2026-11-30')
       .attach('photo', await jpeg(100, 100), { filename: 'a.jpg', contentType: 'image/jpeg' });
     expect(unknown.status).toBe(404);
+  });
+});
+
+describe('photo delete (T-3.2)', () => {
+  async function upload(agent, terminalId, takenDate) {
+    const { body } = await agent
+      .post(`/api/v1/admin/terminals/${terminalId}/photos`)
+      .field('takenDate', takenDate)
+      .attach('photo', await jpeg(400, 300), { filename: 'a.jpg', contentType: 'image/jpeg' });
+    return body;
+  }
+
+  it('deletes a photo and its file, and the card falls back to the next one', async () => {
+    const id = await createTerminal({ hubId: hub.id, destinationIds: [destination.id] });
+    const agent = await signedInAgent(app);
+    const older = await upload(agent, id, '2026-11-01');
+    const wrong = await upload(agent, id, '2026-11-30');
+    const filesBefore = readdirSync(photoDir).length;
+
+    const deleted = await agent.delete(`/api/v1/admin/terminals/${id}/photos/${wrong.id}`);
+    expect(deleted.status).toBe(204);
+
+    expect(readdirSync(photoDir)).toHaveLength(filesBefore - 1);
+    expect((await request(app).get(wrong.url)).status).toBe(404);
+    const detail = await request(app).get(`/api/v1/terminals/${id}`);
+    expect(detail.body.photos.map((photo) => photo.url)).toEqual([older.url]);
+    const list = await agent.get(`/api/v1/admin/terminals/${id}/photos`);
+    expect(list.body.map((photo) => photo.id)).toEqual([older.id]);
+  });
+
+  it('only deletes a photo through its own terminal, and only when signed in', async () => {
+    const id = await createTerminal({ hubId: hub.id, destinationIds: [destination.id] });
+    const other = await createTerminal({
+      hubId: hub.id,
+      destinationIds: [destination.id],
+      nameEn: 'DEV Other',
+    });
+    const agent = await signedInAgent(app);
+    const photo = await upload(agent, id, '2026-11-30');
+
+    const anonymous = await request(app).delete(`/api/v1/admin/terminals/${id}/photos/${photo.id}`);
+    expect(anonymous.status).toBe(401);
+    expect((await agent.delete(`/api/v1/admin/terminals/${other}/photos/${photo.id}`)).status).toBe(
+      404,
+    );
+    expect((await agent.delete(`/api/v1/admin/terminals/${id}/photos/999`)).status).toBe(404);
+    expect((await agent.delete(`/api/v1/admin/terminals/${id}/photos/${photo.id}`)).status).toBe(
+      204,
+    );
+    expect((await agent.delete(`/api/v1/admin/terminals/${id}/photos/${photo.id}`)).status).toBe(
+      404,
+    );
   });
 });

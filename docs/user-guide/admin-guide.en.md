@@ -54,6 +54,10 @@ Every error is shown in words next to its field, and the cursor moves to the fir
 - The server shrinks the photo to at most 1600 px and removes all metadata, including the GPS
   position of the camera.
 - Never commit raw field photos to Git.
+- A terminal can have several photos. Passengers see all of them on the card, newest first, and
+  swipe through them. Add one photo per save.
+- **Delete** a wrong photo with the button under it in the editor. You are asked first, and a deleted
+  photo cannot be restored.
 
 ## Real data only
 
