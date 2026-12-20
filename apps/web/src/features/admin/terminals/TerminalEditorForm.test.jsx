@@ -227,7 +227,81 @@ describe('TerminalEditorForm (T-1.3, US-01)', () => {
     await userEvent.upload(screen.getByLabelText(/Site photo/), gif, { applyAccept: false });
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
-    expect(screen.getByText('Photo must be a JPEG or PNG image')).toBeInTheDocument();
+    expect(screen.getByText('site.gif must be a JPEG or PNG image')).toBeInTheDocument();
+  });
+
+  describe('several photos at once (T-1.3)', () => {
+    const png = (name) => new File(['DEV'], name, { type: 'image/png' });
+    const uploaded = (api) =>
+      calls(api, 'POST', '/api/v1/admin/terminals/42/photos').map(([, { body }]) => body);
+
+    it('uploads every chosen photo, one request each, all with the photo date', async () => {
+      const api = fakeApi({
+        'POST /api/v1/admin/terminals/42/photos': () =>
+          jsonResponse({ id: 7, url: '/api/v1/admin/photos/7', takenDate: '2026-11-30' }, 201),
+      });
+      renderEditor('/admin/terminals/42/edit');
+      const files = [png('north.png'), png('south.png'), png('sign.png')];
+      await userEvent.upload(await screen.findByLabelText(/Site photos/), files);
+      expect(
+        screen.getByText('Photos chosen: 3. They all get the photo date below.'),
+      ).toBeInTheDocument();
+      await userEvent.clear(screen.getByLabelText('Photo date'));
+      await userEvent.type(screen.getByLabelText('Photo date'), '2026-11-30');
+      await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+      expect(await screen.findByText('Saved.')).toBeInTheDocument();
+      const bodies = uploaded(api);
+      expect(bodies.map((body) => body.get('photo'))).toEqual(files);
+      expect(bodies.map((body) => body.get('takenDate'))).toEqual(Array(3).fill('2026-11-30'));
+      expect(screen.queryByText(/Photos chosen/)).not.toBeInTheDocument();
+    });
+
+    it('names the photos that did not upload, and keeps the ones that did', async () => {
+      const api = fakeApi({
+        'POST /api/v1/admin/terminals/42/photos': ({ body }) =>
+          body.get('photo').name === 'south.png'
+            ? jsonResponse({ error: { code: 'INTERNAL' } }, 500)
+            : jsonResponse({ id: 7, url: '/api/v1/admin/photos/7', takenDate: '2026-12-01' }, 201),
+      });
+      renderEditor('/admin/terminals/42/edit');
+      await userEvent.upload(await screen.findByLabelText(/Site photos/), [
+        png('north.png'),
+        png('south.png'),
+        png('sign.png'),
+      ]);
+      await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+      expect(
+        await screen.findByText(
+          '1 of 3 photos were not uploaded: south.png. Choose them again and save.',
+        ),
+      ).toBeInTheDocument();
+      expect(screen.getByRole('alert')).toHaveTextContent('Could not save');
+      expect(uploaded(api)).toHaveLength(3);
+    });
+
+    it('refuses more than 10 photos, or a wrong one among them, before sending anything', async () => {
+      const api = fakeApi();
+      renderEditor('/admin/terminals/42/edit');
+      const input = await screen.findByLabelText(/Site photos/);
+      await userEvent.upload(
+        input,
+        Array.from({ length: 11 }, (_, index) => png(`site-${index}.png`)),
+      );
+      await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+      expect(screen.getByText('Choose at most 10 photos at a time')).toBeInTheDocument();
+
+      await userEvent.upload(
+        input,
+        [png('north.png'), new File(['DEV'], 'map.gif', { type: 'image/gif' })],
+        { applyAccept: false },
+      );
+      await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+      expect(screen.getByText('map.gif must be a JPEG or PNG image')).toBeInTheDocument();
+      expect(calls(api, 'PUT', '/api/v1/admin/terminals/42')).toHaveLength(0);
+      expect(uploaded(api)).toHaveLength(0);
+    });
   });
 
   it('creates a destination inline and selects it', async () => {

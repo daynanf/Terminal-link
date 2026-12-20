@@ -4,12 +4,14 @@
  *
  * Fields: both names, hub, location (pin or typed coordinates), location descriptions, served
  * destinations with boarding notes (create a destination inline), status (+ closing date),
- * verification date and source (+ report reference), and a site photo with the date it was taken.
+ * verification date and source (+ report reference), and site photos with the date they were taken
+ * (several can be chosen at once, T-1.3).
  *
  * The form is checked with the SAME rules as the server (validateTerminalInput from
  * @terminallink/shared) before anything is sent, and the server's field errors are shown the same
- * way, translated, next to the field (US-01 AC2). The photo is uploaded after the terminal is saved
- * (it needs the terminal's id).
+ * way, translated, next to the field (US-01 AC2). The photos are uploaded after the terminal is saved
+ * (they need the terminal's id), one request each and one after another: a slow phone connection
+ * shows steady progress, and the small API server resizes one image at a time.
  */
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
@@ -148,7 +150,8 @@ function EditorForm({ getToday }) {
   const [hubs, setHubs] = useState([]);
   const [destinations, setDestinations] = useState([]);
   const [photos, setPhotos] = useState([]);
-  const [photoFile, setPhotoFile] = useState(null);
+  const [photoFiles, setPhotoFiles] = useState([]);
+  const [uploading, setUploading] = useState(null);
   const [takenDate, setTakenDate] = useState(getToday);
   const [errors, setErrors] = useState(() => errorsByField(location.state?.photoErrors));
   const [notice, setNotice] = useState(location.state?.saved ? 'saved' : null);
@@ -189,28 +192,45 @@ function EditorForm({ getToday }) {
     setNotice('saveFailed');
   }
 
-  async function savePhoto(id) {
-    const body = new FormData();
-    body.append('photo', photoFile);
-    body.append('takenDate', takenDate);
-    try {
-      await uploadPhoto(id, body);
-      return [];
-    } catch (error) {
-      return error?.fields?.length
-        ? error.fields
-        : [{ field: 'photo', messageKey: 'validation.invalid' }];
+  /** Uploads every chosen photo; returns the field errors to show (none when all went up). */
+  async function savePhotos(id) {
+    const failed = [];
+    let lastErrors = [];
+    for (const [index, file] of photoFiles.entries()) {
+      setUploading({ current: index + 1, total: photoFiles.length });
+      const body = new FormData();
+      body.append('photo', file);
+      body.append('takenDate', takenDate);
+      try {
+        await uploadPhoto(id, body);
+      } catch (error) {
+        failed.push(file.name);
+        lastErrors = error?.fields?.length
+          ? error.fields
+          : [{ field: 'photo', messageKey: 'validation.invalid' }];
+      }
     }
+    setUploading(null);
+    if (failed.length === 0) return [];
+    if (photoFiles.length === 1) return lastErrors;
+    return [
+      {
+        field: 'photo',
+        messageKey: 'validation.photosNotUploaded',
+        params: { failed: failed.length, total: photoFiles.length, files: failed.join(', ') },
+      },
+    ];
   }
 
   async function handleSubmit(event) {
     event.preventDefault();
     setNotice(null);
-    const checked = validateForm(values, { photoFile, getToday });
+    const checked = validateForm(values, { photoFiles, getToday });
+    const hasPhotos = photoFiles.length > 0;
     const photoDateError =
-      photoFile && !isIsoDate(takenDate)
+      hasPhotos && !isIsoDate(takenDate)
         ? { field: 'takenDate', messageKey: 'validation.invalidDate' }
-        : photoFile && takenDate > getToday()
+        : hasPhotos && takenDate > getToday()
           ? { field: 'takenDate', messageKey: 'validation.futureDate' }
           : null;
     if (!checked.success || photoDateError) {
@@ -231,7 +251,7 @@ function EditorForm({ getToday }) {
       return;
     }
 
-    const photoErrors = photoFile ? await savePhoto(saved.id) : [];
+    const photoErrors = hasPhotos ? await savePhotos(saved.id) : [];
     if (!editing) {
       // From now on this is an edit: the URL must say which terminal it is.
       navigate(`/admin/terminals/${saved.id}/edit`, {
@@ -242,7 +262,7 @@ function EditorForm({ getToday }) {
     }
     setValues(valuesFromTerminal(saved));
     setPhotos(await listPhotos(saved.id).catch(() => photos));
-    setPhotoFile(null);
+    setPhotoFiles([]);
     if (fileRef.current) fileRef.current.value = '';
     setErrors(errorsByField(photoErrors));
     setNotice(photoErrors.length ? 'saveFailed' : 'saved');
@@ -373,9 +393,15 @@ function EditorForm({ getToday }) {
               id={`${formId}-photo`}
               type="file"
               accept="image/jpeg,image/png"
-              onChange={(event) => setPhotoFile(event.target.files?.[0] ?? null)}
+              multiple
+              onChange={(event) => setPhotoFiles(Array.from(event.target.files ?? []))}
               {...errorProps(formId, 'photo', errors)}
             />
+            {photoFiles.length > 0 ? (
+              <p className="field__help">
+                {t('admin.editor.photosChosen', { count: photoFiles.length })}
+              </p>
+            ) : null}
             <FieldError formId={formId} error={errors.photo} />
           </div>
           <TextField
@@ -443,6 +469,9 @@ function EditorForm({ getToday }) {
         <button type="submit" className="button button--primary" disabled={pending}>
           {t('admin.terminals.save')}
         </button>
+        <p role="status" className="field__help">
+          {uploading ? t('admin.editor.uploadingPhotos', uploading) : null}
+        </p>
       </form>
     </article>
   );

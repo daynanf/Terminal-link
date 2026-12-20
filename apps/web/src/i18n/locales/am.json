@@ -127,7 +127,7 @@
       "newDestination": "አዲስ መድረሻ",
       "createDestination": "መድረሻ ፍጠር",
       "pickOnMap": "ቦታውን ለመወሰን ካርታውን ይንኩ ወይም ምልክቱን ይጎትቱ።",
-      "photoHelp": "የቦታው ፎቶ (JPEG ወይም PNG፣ ከ5 ሜባ ያልበለጠ)",
+      "photoHelp": "የቦታው ፎቶዎች (JPEG ወይም PNG፣ እያንዳንዳቸው ከ5 ሜባ ያልበለጠ)። ብዙ ፎቶዎችን በአንድ ጊዜ መምረጥ ይችላሉ።",
       "photoReminder": "ከመጫንዎ በፊት የሰዎችን ፊት እና የተሽከርካሪ ሰሌዳ ቁጥሮችን ይቁረጡ።",
       "existingPhotos": "ፎቶዎች",
       "chooseDestination": "መድረሻ ይምረጡ",
@@ -140,7 +140,9 @@
       "deletePhoto": "ፎቶውን ሰርዝ",
       "deletePhotoConfirm": "{{date}} የተነሳውን ፎቶ ልሰርዝ? ይህ ሊመለስ አይችልም።",
       "photoDeleted": "ፎቶው ተሰርዟል።",
-      "deletePhotoFailed": "ፎቶውን መሰረዝ አልተቻለም። እንደገና ይሞክሩ።"
+      "deletePhotoFailed": "ፎቶውን መሰረዝ አልተቻለም። እንደገና ይሞክሩ።",
+      "photosChosen": "የተመረጡ ፎቶዎች፦ {{count}}። ሁሉም ከታች ያለውን የፎቶ ቀን ይይዛሉ።",
+      "uploadingPhotos": "ፎቶ {{current}} ከ{{total}} በመጫን ላይ…"
     },
     "signedInAs": "የገቡት በ{{name}} ስም ነው",
     "sessionCheckFailed": "የመግቢያ ሁኔታዎን ማረጋገጥ አልተቻለም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ።"
@@ -184,7 +186,9 @@
     "alreadyExists": "{{field}}፦ አስቀድሞ አለ",
     "photoType": "{{field}} JPEG ወይም PNG ምስል መሆን አለበት",
     "photoTooLarge": "{{field}} ከ5 ሜባ ይበልጣል",
-    "openDataIsDraft": "ከክፍት መረጃ የገባ መዝገብ ረቂቅ ሆኖ ይቆያል። በመስክ ከተረጋገጠ በኋላ ለማተም ምንጩን «የመስክ ጉብኝት» ያድርጉት።"
+    "openDataIsDraft": "ከክፍት መረጃ የገባ መዝገብ ረቂቅ ሆኖ ይቆያል። በመስክ ከተረጋገጠ በኋላ ለማተም ምንጩን «የመስክ ጉብኝት» ያድርጉት።",
+    "tooManyPhotos": "በአንድ ጊዜ ቢበዛ {{max}} ፎቶዎችን ይምረጡ",
+    "photosNotUploaded": "ከ{{total}} ፎቶዎች {{failed}} አልተጫኑም፦ {{files}}። እንደገና መርጠው ያስቀምጡ።"
   },
   "notFound": {
     "title": "ገጹ አልተገኘም",

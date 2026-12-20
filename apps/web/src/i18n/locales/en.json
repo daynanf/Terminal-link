@@ -127,7 +127,7 @@
       "newDestination": "New destination",
       "createDestination": "Create destination",
       "pickOnMap": "Tap the map or drag the pin to set the location.",
-      "photoHelp": "Site photo (JPEG or PNG, at most 5 MB)",
+      "photoHelp": "Site photos (JPEG or PNG, at most 5 MB each). You can choose several at once.",
       "photoReminder": "Crop faces and number plates before uploading.",
       "existingPhotos": "Photos",
       "chooseDestination": "Choose a destination",
@@ -140,7 +140,9 @@
       "deletePhoto": "Delete photo",
       "deletePhotoConfirm": "Delete the photo taken {{date}}? This cannot be undone.",
       "photoDeleted": "Photo deleted.",
-      "deletePhotoFailed": "Could not delete the photo. Try again."
+      "deletePhotoFailed": "Could not delete the photo. Try again.",
+      "photosChosen": "Photos chosen: {{count}}. They all get the photo date below.",
+      "uploadingPhotos": "Uploading photo {{current}} of {{total}}…"
     },
     "signedInAs": "Signed in as {{name}}",
     "sessionCheckFailed": "Could not check your session. Check the connection and try again."
@@ -184,7 +186,9 @@
     "alreadyExists": "{{field}}: already exists",
     "photoType": "{{field}} must be a JPEG or PNG image",
     "photoTooLarge": "{{field}} is larger than 5 MB",
-    "openDataIsDraft": "Open data stays Draft. After the field visit, set the source to Field visit to publish it."
+    "openDataIsDraft": "Open data stays Draft. After the field visit, set the source to Field visit to publish it.",
+    "tooManyPhotos": "Choose at most {{max}} photos at a time",
+    "photosNotUploaded": "{{failed}} of {{total}} photos were not uploaded: {{files}}. Choose them again and save."
   },
   "notFound": {
     "title": "Page not found",
