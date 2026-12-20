@@ -33,7 +33,7 @@ Use **New terminal**, or open a terminal's name. Fill in:
 | Names        | English name (unique) and Amharic name in Ethiopic script, at most 80 characters each                                                                                                         |
 | Location     | Hub; tap the map or drag the pin, or type the GPS latitude/longitude from the field visit (6 decimals). Points outside Addis Ababa are refused. Optional descriptions, at most 300 characters |
 | Destinations | At least one. Boarding notes at most 120 characters. A missing destination can be created here                                                                                                |
-| Photo        | JPEG or PNG, at most 5 MB, with the date it was taken                                                                                                                                         |
+| Photos       | JPEG or PNG, at most 5 MB each, up to 10 per save, with the date they were taken                                                                                                              |
 | Verification | Status, last-verified date (not in the future), source; a report reference for approved reports                                                                                               |
 
 Rules the form checks before saving (the server checks them again):
@@ -55,7 +55,10 @@ Every error is shown in words next to its field, and the cursor moves to the fir
   position of the camera.
 - Never commit raw field photos to Git.
 - A terminal can have several photos. Passengers see all of them on the card, newest first, and
-  swipe through them. Add one photo per save.
+  swipe through them.
+- Choose **several photos at once** (up to 10) in the file picker. They are uploaded one after
+  another when you save ("Uploading photo 2 of 5…") and all get the same photo date, so save photos
+  from different days separately. If some fail, the editor names them: choose those again and save.
 - **Delete** a wrong photo with the button under it in the editor. You are asked first, and a deleted
   photo cannot be restored.
 
