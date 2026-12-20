@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   checkPhotoFile,
+  checkPhotoFiles,
   emptyValues,
   toInput,
   validateForm,
@@ -68,7 +69,7 @@ describe('terminal form model (T-1.3)', () => {
   it('saves an open terminal with or without a photo (photo optional, README §14)', () => {
     const active = validValues({ status: 'Active' });
     expect(validateForm(active, { getToday }).success).toBe(true);
-    expect(validateForm(active, { getToday, photoFile: jpeg() }).success).toBe(true);
+    expect(validateForm(active, { getToday, photoFiles: [jpeg(), jpeg()] }).success).toBe(true);
   });
 
   it('explains that open data must be field-verified before it is published (FR27)', () => {
@@ -103,6 +104,21 @@ describe('terminal form model (T-1.3)', () => {
     });
     expect(checkPhotoFile(jpeg(5 * 1024 * 1024 + 1))).toMatchObject({
       messageKey: 'validation.photoTooLarge',
+    });
+  });
+
+  it('checks several photos at once and names the wrong one (T-1.3)', () => {
+    expect(checkPhotoFiles([])).toBeNull();
+    expect(checkPhotoFiles([jpeg(), jpeg()])).toBeNull();
+    expect(checkPhotoFiles([jpeg(), { name: 'map.gif', type: 'image/gif', size: 10 }])).toEqual({
+      field: 'photo',
+      messageKey: 'validation.photoType',
+      params: { field: 'map.gif' },
+    });
+    expect(checkPhotoFiles(Array.from({ length: 11 }, () => jpeg()))).toEqual({
+      field: 'photo',
+      messageKey: 'validation.tooManyPhotos',
+      params: { max: 10 },
     });
   });
 });

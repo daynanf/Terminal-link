@@ -49,6 +49,8 @@ export const DIRECTORY_CACHE_SECONDS = 300;
 export const PHOTO_MAX_BYTES = 5 * 1024 * 1024;
 export const PHOTO_MAX_EDGE_PX = 1600;
 export const PHOTO_ALLOWED_TYPES = Object.freeze(['image/jpeg', 'image/png']);
+/** Photos the editor uploads with one Save (T-1.3). Each is still one request to the API. */
+export const PHOTO_MAX_FILES_PER_SAVE = 10;
 
 /** Administrator accounts (NFR-10.3, NFR-10.4, NFR-10.5, T-1.4). */
 export const ADMIN_PASSWORD_MIN_LENGTH = 10;
