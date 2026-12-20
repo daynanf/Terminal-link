@@ -71,14 +71,14 @@ export async function findPublicSummaries() {
   return rows;
 }
 
-/** Public detail of an Active or Closed terminal (T-3.2): hub, destinations, latest photo. */
+/** Public detail of an Active or Closed terminal (T-3.2): hub, destinations, photos (newest first). */
 export async function findPublicDetailById(terminalId) {
   const { rows } = await query(
     `SELECT ${TERMINAL_COLUMNS}, ${SERVED_DESTINATIONS},
             json_build_object('id', h.id, 'nameEn', h.name_en, 'nameAm', h.name_am) AS hub,
-            (SELECT json_build_object('id', p.id, 'takenDate', p.taken_date::text)
-             FROM site_photo p WHERE p.terminal_id = t.id
-             ORDER BY p.taken_date DESC, p.id DESC LIMIT 1) AS "latestPhoto"
+            COALESCE((SELECT json_agg(json_build_object('id', p.id, 'takenDate', p.taken_date::text)
+                                      ORDER BY p.taken_date DESC, p.id DESC)
+                      FROM site_photo p WHERE p.terminal_id = t.id), '[]'::json) AS photos
      FROM terminal t JOIN hub_area h ON h.id = t.hub_id
      WHERE t.id = $1 AND t.status IN ('Active', 'Closed')`,
     [terminalId],

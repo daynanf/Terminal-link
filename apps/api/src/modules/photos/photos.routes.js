@@ -3,6 +3,7 @@
  *
  *   POST /api/v1/admin/terminals/:id/photos   multipart: photo (JPEG/PNG <= 5 MB), takenDate
  *   GET  /api/v1/admin/terminals/:id/photos   photos of any terminal (editor)
+ *   DELETE /api/v1/admin/terminals/:id/photos/:photoId   delete a wrong photo -> 204
  *   GET  /api/v1/admin/photos/:photoId        image of any terminal (editor preview)
  *   GET  /api/v1/photos/:photoId              image of an Active or Closed terminal (detail card)
  */
@@ -18,6 +19,7 @@ import {
 } from '@terminallink/shared';
 import { notFound, validationFailed } from '../../lib/httpErrors.js';
 import { parseId } from '../../lib/ids.js';
+import { logger } from '../../lib/logger.js';
 import * as terminals from '../terminals/terminals.repository.js';
 import * as photos from './photos.repository.js';
 import { processPhoto } from './photos.service.js';
@@ -69,6 +71,20 @@ photosAdminRouter.get('/:terminalId/photos', async (req, res) => {
   const terminalId = parseId(req.params.terminalId, 'Terminal');
   const list = await photos.findByTerminal(terminalId);
   res.json(list.map((photo) => ({ ...photo, url: `/api/v1/admin/photos/${photo.id}` })));
+});
+
+photosAdminRouter.delete('/:terminalId/photos/:photoId', async (req, res) => {
+  const terminalId = parseId(req.params.terminalId, 'Terminal');
+  const photoId = parseId(req.params.photoId, 'Photo');
+  const storageKey = await photos.removeFromTerminal(terminalId, photoId);
+  if (!storageKey) throw notFound('Photo');
+  // The row is gone, so the photo is no longer shown anywhere. A file left behind by a storage
+  // error is harmless (nothing points to it), so log it rather than fail the request.
+  await getPhotoStorage()
+    .remove(storageKey)
+    .catch((error) => logger.warn({ err: error, photoId }, 'photo file not removed'));
+  // TODO(US-15): record an audit entry (UC13) once the audit log exists.
+  res.status(204).end();
 });
 
 async function sendPhoto(res, photo) {
